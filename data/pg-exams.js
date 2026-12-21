@@ -83,7 +83,7 @@ const PG_EXAM_GROUPS = [
         counselling: 'Feb–Jul',
         counsellingNote: 'No centralized counselling — each IIT/IISc runs its own M.Des admission process using the CEED score.',
         for: 'M.Des / M.Des by Research admission at IITs and IISc; PhD in Design at select institutes',
-        website: 'ceed.iitb.ac.in',
+        website: 'www.ceed.iitb.ac.in',
         note: 'Open to any Bachelor\'s degree/diploma (min 3 years) in any discipline — Engineering, Architecture, Design, Fine Arts, Visual Communication. No age limit or attempt cap. Score valid for 1 year. IIT Bombay\'s IDC School of Design offers 5 specialisations via CEED: Industrial Design, Communication Design, Animation, Interaction Design, and Mobility & Vehicle Design.',
         seats: 'M.Des seats across IISc, IITs Bombay/Delhi/Guwahati/Hyderabad/Kanpur, IIITDM Jabalpur',
         papers: [
