@@ -68,7 +68,7 @@ const EXAM_GROUPS=[
   ]},
 ]},
 {id:'Design',label:'Design & Architecture',ico:'✏',color:'#855100',bg:'#FFF5E0',exams:[
-  {name:'UCEED',full:'Undergraduate Common Entrance Exam for Design',body:'IIT Bombay',level:'National',freq:'Once a year (Jan)',timeline:[{cycle:'',apply:'Oct–Nov',test:'Jan',result:'Mar'}],counselling:'Mar–Jul',counsellingNote:'Multi-round B.Des seat allotment across participating IITs, running roughly 4 months.',subjects:['PCM','PCM+CS','PCB','PCMB','Commerce','Arts','Any'],for:'B.Des at IITs — open to all streams, no PCM requirement.',website:'uceed.iitb.ac.in',note:'Tests visual perception, drawing, logical reasoning. No PCM requirement — any stream eligible.',seats:'~180 total',institutes:[
+  {name:'UCEED',full:'Undergraduate Common Entrance Exam for Design',body:'IIT Bombay',level:'National',freq:'Once a year (Jan)',timeline:[{cycle:'',apply:'Oct–Nov',test:'Jan',result:'Mar'}],counselling:'Mar–Jul',counsellingNote:'Multi-round B.Des seat allotment across participating IITs, running roughly 4 months.',subjects:['PCM','PCM+CS','PCB','PCMB','Commerce','Arts','Any'],for:'B.Des at IITs — open to all streams, no PCM requirement.',website:'www.uceed.iitb.ac.in',note:'Tests visual perception, drawing, logical reasoning. No PCM requirement — any stream eligible.',seats:'~180 total',institutes:[
     {name:'IIT Bombay (IDC School of Design)',city:'Mumbai, MH',tier:'🏆 Premier Design'},
     {name:'IIT Guwahati',city:'Guwahati, AS',tier:'🏆 Premier Design'},
     {name:'IIT Hyderabad',city:'Hyderabad, TS',tier:'⭐ Excellent'},
