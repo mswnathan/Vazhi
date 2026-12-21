@@ -52,15 +52,12 @@ function renderAnnouncements(filter) {
 
   const all = typeof ANNOUNCEMENTS !== 'undefined' ? ANNOUNCEMENTS : [];
 
-  // Set "Updated: MMM YYYY" label from the most recent announcement date
+  // Set "Updated: D MMM YYYY" label from the data file's last-edited date
+  // (not from event dates, which are often in the future)
   const updEl = document.getElementById('ann-updated');
-  if (updEl && all.length) {
-    const latest = all.reduce((mx, a) => a.date > mx ? a.date : mx, all[0].date);
-    const d = new Date(latest);
-    if (!isNaN(d)) {
-      const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
-      updEl.textContent = `Updated: ${m} ${d.getFullYear()}`;
-    }
+  if (updEl && typeof ANNOUNCEMENTS_UPDATED !== 'undefined') {
+    const d = annParseDate(ANNOUNCEMENTS_UPDATED);
+    updEl.textContent = `Updated: ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
   }
 
   // Apply category filter, then the Tamil Nadu-only toggle
