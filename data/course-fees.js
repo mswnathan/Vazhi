@@ -37,7 +37,6 @@ const COURSE_FEES = {
   "integrated-m-sc-niser-um-dae-cebs": { fee: "About ₹53,000 at admission to NISER", detail: "This first payment includes five months of food. Students admitted through NEST can receive a DISHA scholarship of ₹60,000 a year.", year: "2025", source: "niser.ac.in" },
   "b-stat-b-math-isi": { fee: "No tuition fee", detail: "Students receive a monthly stipend of ₹5,000 while their progress is satisfactory.", year: "2026-27", source: "isical.ac.in" },
   "b-sc-hons-physics-maths-cs-cmi": { fee: "₹2.5 lakh a year", detail: "₹1,25,000 each semester. CMI gives a full fee waiver to about 30 to 35 students.", year: "2026", source: "cmi.ac.in" },
-  "iit-madras-bs-data-science-online": { fee: "₹3.86 lakh to ₹4.5 lakh for the whole degree", detail: "Fees are paid term by term, only for the courses taken. The foundation level alone costs ₹48,000. Fee waivers depend on family income and category.", year: "January 2026 onwards", source: "study.iitm.ac.in" },
   "b-sc-computer-science-bca-tn-govt-colleges-tngasa": { fee: "About ₹1,000 for the first year", detail: "B.Sc Computer Science at the Government Arts College, Coimbatore is ₹1,040 for a Tamil Nadu student. Self-financing evening courses cost more.", year: "seen December 2026", source: "gacbe.ac.in" },
 
   // ── Commerce and professional courses ──

@@ -24,9 +24,6 @@ const COLLEGES=[
       {name:'B.Tech Computational Engineering & Mechanics (new 2025)',exam:'JEE Advanced',examCss:'ce-jee'},
       {name:'B.Tech Instrumentation & Biomedical Engineering (new 2025)',exam:'JEE Advanced',examCss:'ce-jee'},
     ]},
-    {stream:'Online / Distance',programs:[
-      {name:'BS Data Science & Applications (Online)',exam:'Qualifier Exam (no JEE)',examCss:'ce-own'},
-    ]},
     {stream:'Arts & Science',programs:[
       {name:'BS in Medical Sciences & Engineering (36 seats, via IAT)',exam:'IISER IAT',examCss:'ce-own'},
       {name:'BS in Chemistry (50 seats, via IAT)',exam:'IISER IAT',examCss:'ce-own'},

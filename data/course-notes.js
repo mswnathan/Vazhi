@@ -11,7 +11,6 @@ const COURSE_NOTES = {
   "ba-llb-bba-llb-national-law-universities": "5-year law at National Law Universities; judiciary, litigation, corporate law.",
   "b-sc-agriculture-central-agricultural-universities": "Agri officer, NABARD, food technology — rural India's core profession.",
   "b-sc-physics-chemistry-maths-central-universities": "The foundation degree — teaching, research, civil services, M.Sc routes.",
-  "iit-madras-bs-data-science-online": "A full IIT degree open to anyone who clears the qualifier — no JEE rank needed.",
   "b-tech-bca-cyber-security-rru": "RRU (MHA) programme — security skills every govt department now needs.",
   "b-des-iits-product-ux-communication-design": "IIT design schools — the newest door into IITs that most PCM students never hear of.",
   "b-tech-space-science-avionics-iist": "IIST Thiruvananthapuram — ISRO's own institute.",
