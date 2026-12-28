@@ -71,7 +71,7 @@ function renderAnnouncements() {
 }
 function annRow(a) {
   return `<li><div><span><strong>${a.title}</strong><small>${a.desc}${a.level === 'State' && a.state ? ` ${a.state} only.` : ''}${
-    a.link ? ` <a href="https://${a.link}" target="_blank" rel="noopener">${a.link}</a>` : ''}</small></span>${annTag(a)}</div></li>`;
+    a.link ? ` <a href="https://${a.link}" target="_blank" rel="noopener">${a.link}</a>` : ''}</small></span>${annTag(a)}</div>${calLinks(a)}</li>`;
 }
 
 // ── Homepage list ────────────────────────────────────────────────────────

@@ -8,7 +8,7 @@
     'colleges-ap', 'colleges-ts', 'colleges-mh', 'colleges-dl', 'colleges-rj', 'colleges-wb',
     'colleges-up', 'colleges-br', 'colleges-gj', 'colleges-mp', 'colleges-pb', 'colleges-ch',
     'colleges-as', 'colleges-od', 'colleges-uk', 'colleges-jh', 'colleges-hr', 'colleges-hp',
-    'colleges-jk', 'colleges-ga', 'colleges-cg', 'colleges-ne', 'pg-colleges'];
+    'colleges-jk', 'colleges-ga', 'colleges-cg', 'colleges-ne', 'pg-colleges', 'govt-jobs'];
   const GROUPS = ['Careers', 'Courses', 'Colleges', 'Exams'];
   const MAX_SUGGESTIONS = 7;
 
@@ -52,6 +52,8 @@
     EXAM_GROUPS.forEach(g => g.exams.forEach(e => add(3, e.name, e.full, 'exam/' + vzSlug(e.name), e.full)));
     if (typeof PG_EXAM_GROUPS !== 'undefined')
       PG_EXAM_GROUPS.forEach(g => g.exams.forEach(e => add(3, e.name, e.full + ' (after your degree)', 'pg-exam/' + vzSlug(e.name), e.full)));
+    if (typeof GOVT_JOBS !== 'undefined')
+      GOVT_JOBS.forEach(j => add(3, j.name, 'Government job exam', 'job/' + j.id, `${j.full} ${j.posts} ${j.group} government job`));
     index = list;
   }
 

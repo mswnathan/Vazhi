@@ -21,6 +21,9 @@ window.VAZHI_TAMIL = false;
   const MORE = [
     ['Explore', onApp ? '#explore' : 'explore.html'],
     ['Exam dates', APP + '#dates'],
+    ['Month by month', APP + '#months'],
+    ['Application checklist', APP + '#checklist'],
+    ['Government job exams', APP + '#govt-jobs'],
     ['Know Yourself', APP + '#know-yourself'],
     ['After your degree', APP + '#after-ug'],
     ['Scholarships', APP + '#scholarships'],

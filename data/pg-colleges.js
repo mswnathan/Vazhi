@@ -1522,7 +1522,7 @@ const PG_COLLEGES = [
     naac: 'Accredited',
     nirf: 'Premier Film School',
     affil: 'Deemed-to-be University under Ministry of Information & Broadcasting, Govt of India.',
-    website: 'ftiindia.com',
+    website: 'ftii.ac.in',
     streams: ['Arts & Science'],
     specialNote: 'India\'s premier film & television institute (est. 1960). Admission via FTII JET (written + interview). Tests cinematic awareness, creative expression and analytical thinking — no stream restriction. Intensive 2-year PG Diploma with access to Pune Film City studios.',
     programGroups: [

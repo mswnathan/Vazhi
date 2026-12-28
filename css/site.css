@@ -296,6 +296,11 @@ h1,h2,h3{font-weight:400}
 .j-range-table th{color:var(--soft);font-weight:600}
 .j-rt-in-range{background:var(--tint)}
 @media(max-width:860px){.j-card-grid{grid-template-columns:minmax(0,1fr)}.j-field,.j-field select,.j-field input{width:100%}.j-btn{width:100%}.j-range-table{display:block;overflow-x:auto}}
+.kv-cal summary{display:inline-flex;align-items:center;min-height:44px;margin-bottom:4px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.kv-cal summary::-webkit-details-marker{display:none}
+.kv-cal>div{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 16px}
+.kv-page .kv-cal a,.kv-cal button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--navy);border-radius:4px;background:#fff;color:var(--navy);font:600 16px var(--body);text-decoration:none;cursor:pointer}
+.kv-page .kv-cal a:hover,.kv-cal button:hover{background:var(--tint)}
 .kv-day dd{font-weight:400}
 .kv-date-rows .kv-when{flex-shrink:0;max-width:45%;text-align:right}
 .kv-step{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:6px}
@@ -322,3 +327,22 @@ h1,h2,h3{font-weight:400}
 /* Contact form messages (js/contact.js sets these by name) */
 .vc-status-ok{color:var(--navy);font-weight:600}
 .vc-status-err{color:#9B2C1C;font-weight:600}
+
+/* ── Month by month, checklist and the links to them ──────────────────── */
+.kv-links{display:flex;flex-wrap:wrap;gap:0 28px;margin:-10px 0 18px}
+.kv-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.kv-open summary h2{display:inline;margin:0;font-size:26px}
+.kv-page .kv-open h3{margin:14px 0 0}
+.kv-page .kv-open .kv-month{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.kv-month a{display:flex;align-items:center;min-height:44px}
+@media(max-width:860px){.kv-page .kv-open .kv-month{grid-template-columns:1fr 1fr;gap:0 20px}.kv-open summary h2{font-size:22px}}
+@media print{
+  .kv-checklist .kv-actions,.kv-checklist .kv-count{display:none}
+  .kv-checklist .kv-checks label{padding:5px 0;break-inside:avoid}
+  .kv-checklist .kv-sec{margin-top:14px}
+  .kv-checklist h2{break-after:avoid;margin-bottom:8px}
+  .kv-checklist .kv-checks{margin-bottom:0;break-before:avoid}
+  .kv-checklist .kv-checks label:first-of-type{break-before:avoid}
+  .kv-checklist>.kv-note{display:none}
+  body:has(.kv-checklist),body:has(.kv-checklist) main,body:has(.kv-checklist) .tab-content{min-height:0;padding-bottom:0;margin-bottom:0}
+}

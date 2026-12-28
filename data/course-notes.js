@@ -21,7 +21,7 @@ const COURSE_NOTES = {
   "imu-cet-merchant-navy": "A seafaring career via the Indian Maritime University; unusual life, global work.",
   "baslp-audiology-speech-language-pathology": "Restores hearing and speech; every district hospital and school system needs them.",
   "b-stat-b-math-isi": "One of the world's most respected statistics degrees, with a tiny intake.",
-  "film-television-ftii-srfti": "Government film schools — direction, cinematography, editing, sound.",
+  "film-television-ftii-srfti": "Government film schools — direction, cinematography, editing, sound. You need a bachelor's degree in any subject first.",
   "b-sc-marine-biology-tamil-nadu-tngasa": "Oceans, coasts and fisheries research — field science, not desk science.",
   "b-sc-sericulture-silk-science": "Silk science — a full profession almost nobody outside it has heard of.",
 };

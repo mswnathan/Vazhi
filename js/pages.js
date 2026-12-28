@@ -3,7 +3,8 @@
 // Everything shown comes from the data files; routes are in js/routes.js.
 
 const PG_TOP = { career: ['Careers', 'careers'], course: ['Courses', 'courses'], college: ['Colleges', 'colleges'],
-  exam: ['Exams', 'exams'], 'pg-exam': ['Postgraduate exams', 'pg-exams'], pathway: ['After your degree', 'after-ug'] };
+  exam: ['Exams', 'exams'], 'pg-exam': ['Postgraduate exams', 'pg-exams'], pathway: ['After your degree', 'after-ug'],
+  job: ['Government job exams', 'govt-jobs'] };
 
 const pgEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -224,6 +225,13 @@ function careerPage(id) {
   }) };
 }
 
+// The fee comes from data/course-fees.js. A course without a confirmed fee says so.
+function pgFees(slug) {
+  const f = typeof COURSE_FEES !== 'undefined' && Object.hasOwn(COURSE_FEES, slug) && COURSE_FEES[slug];
+  if (!f) return '<p>We have not confirmed a fee for this course. Ask each college for the full yearly fee before you apply.</p>';
+  return pgFacts([['Fee', pgEsc(f.fee)], ['What it covers', pgEsc(f.detail)], ['Year', pgEsc(f.year)], ['Source', pgOut(f.source, f.source)]]) +
+    '<p class="kv-note">Hostel and food are not included unless we say so. Fees change every year, so check with the college.</p>';
+}
 function coursePage(slug) {
   const hit = courseBySlug(slug);
   if (!hit) return null;
@@ -247,6 +255,7 @@ function coursePage(slug) {
         ['Official site', exam && pgOut(exam.website, exam.website)],
         ['Counselling', counsel && pgOut(counsel.label.replace(/\s*↗/, ''), counsel.url)],
       ]) + '<p class="kv-note">These are the usual months. Always check this year’s dates on the official site.</p>'),
+      pgSection('Fees', pgFees(slug)),
       pgCollegeSection([c]),
     ],
     right: [
@@ -325,6 +334,11 @@ function examDates(e) {
   return ANNOUNCEMENTS.filter(a => word.test(a.title) && annEnd(a) >= annToday())
     .sort((a, b) => annParseDate(a.date) - annParseDate(b.date));
 }
+function pgEligibility(e) {
+  const r = typeof EXAM_ELIGIBILITY !== 'undefined' && Object.hasOwn(EXAM_ELIGIBILITY, e.name) && EXAM_ELIGIBILITY[e.name];
+  return r ? pgFacts(r.rows.map(([a, b]) => [a, pgEsc(b)])) +
+    `<p class="kv-note">Rules for ${pgEsc(r.year)}, from ${pgOut(r.source, r.source)}. They can change each year, so read the newest notice.</p>` : '';
+}
 function examPage(slug, level) {
   const pg = level === 'pg', hit = examFind(slug, pg);
   if (!hit) return null;
@@ -344,12 +358,15 @@ function examPage(slug, level) {
     photo: '',
     left: [
       pgSection('Who it is for', `<p>${pgEsc(e.for)}</p>` + (e.explainer ? `<p>${pgEsc(e.explainer)}</p>` : '') + (e.note ? `<p class="kv-note">${pgEsc(e.note)}</p>` : '')),
+      pgSection('Who can apply', pgEligibility(e)),
       pgSection('When it happens', when.length ? pgFacts(when) + (e.timelineNote ? `<p class="kv-note">${pgEsc(e.timelineNote)}</p>` : '') +
         `<p class="kv-note">These are the usual months. Check the official website or ${pgLink('exam dates', 'dates')} for this year.</p>` : ''),
-      pgSection('Dates this year', pgRows(dates.map(a => [a.title, pgEsc(annRange(a)) + (a.tentative ? ' (expected)' : ''), '']))),
+      pgSection('Dates this year', dates.length ? `<ul class="kv-rows">${dates.map(a =>
+        `<li><div><span><strong>${pgEsc(a.title)}</strong><small>${pgEsc(annRange(a))}${a.tentative ? ' (not confirmed)' : ''}</small></span></div>${calLinks(a)}</li>`).join('')}</ul>` : ''),
       papers && papers.length ? pgSection('What the exam covers', pgRows(papers.map(p => [p.code ? `${p.code}: ${p.name}` : p.name, pgEsc(p.topics.join(', ')), '']))) : '',
     ],
     right: [
+      pgSection('Before you apply', pgRows([['Application checklist', 'Papers to keep ready, and what to check', 'checklist']])),
       pgSection('Where it leads', pgRows((e.institutes || []).map(i => [i.name, pgEsc([i.city, pgTier(i.tier)].filter(Boolean).join('. ')), '']))),
       pgSection('Courses that use it', pgRows(courses.map(c => [c.name, '', 'course/' + courseSlug(c)]))),
     ],

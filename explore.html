@@ -11,11 +11,11 @@
 <meta name="theme-color" content="#0A306F">
 <link rel="stylesheet" href="css/vazhi.css?v=10">
 <link rel="stylesheet" href="css/auth.css?v=2">
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=10">
 </head>
 <body>
-<script src="js/shell.js?v=3"></script>
-<script src="js/search.js?v=3" defer></script>
+<script src="js/shell.js?v=4"></script>
+<script src="js/search.js?v=4" defer></script>
 
 <!-- ═══════════════════════════════════════════════
      MAIN CONTENT TABS
@@ -36,6 +36,7 @@
     <div class="kv-page">
       <h1>Exam dates</h1>
       <p class="kv-lead">Applications, exams, results and counselling. Always confirm on the official website before applying.</p>
+      <p class="kv-links"><a href="#months">Month by month</a><a href="#govt-jobs">Government job exams</a><a href="#checklist">Application checklist</a></p>
       <div class="kv-filters">
         <label>Show dates for
           <select id="ann-group" onchange="renderAnnouncements()">
@@ -112,6 +113,7 @@
     <div id="courses-panel-exams" class="kv-page" style="display:none">
       <h1>Entrance exams</h1>
       <p class="kv-lead">The exams that admit students after Class 12, with the usual months to apply and sit them.</p>
+      <p class="kv-links"><a href="#months">Month by month</a><a href="#govt-jobs">Government job exams</a><a href="#checklist">Application checklist</a></p>
       <div class="kv-filters">
         <label>Field
           <select id="ef-stream" onchange="renderExams()"><option value="">All fields</option></select>
@@ -550,6 +552,10 @@
 <!-- Rank predictor data (josaa, tnea) is large, so js/josaa.js loads it when the predictor opens -->
 <script src="data/images.js"></script>
 <script src="data/course-notes.js"></script>
+<script src="data/course-fees.js"></script>
+<script src="data/exam-eligibility.js"></script>
+<script src="data/govt-jobs.js"></script>
+<script src="data/checklist.js"></script>
 
 <script src="js/app.js?v=6"></script>
 <script src="js/college-data.js?v=2"></script>
@@ -567,9 +573,11 @@
 <script src="js/glossary.js?v=3"></script>
 <script src="js/scholarships.js?v=4"></script>
 <script src="js/internships.js?v=3"></script>
-<script src="js/announcements.js?v=3"></script>
-<script src="js/pages.js?v=7"></script>
-<script src="js/routes.js?v=10"></script>
+<script src="js/announcements.js?v=4"></script>
+<script src="js/calendar.js?v=1"></script>
+<script src="js/pages.js?v=9"></script>
+<script src="js/planner.js?v=1"></script>
+<script src="js/routes.js?v=11"></script>
 
 <!-- Firebase Auth + Firestore (compat SDK — exposes global `firebase`) -->
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>

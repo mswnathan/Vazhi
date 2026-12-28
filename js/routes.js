@@ -6,6 +6,7 @@
 //   #after-ug  #pg-exams  #pg-colleges  #scholarships  #internships  #market
 //   #key-terms  #career/<id>  #course/<slug>  #college/<id>  #pg-college/<id>
 //   #exam/<slug>  #pg-exam/<slug>  #pathway/<id>
+//   #govt-jobs  #job/<id>  #months  #checklist
 //   #careers=<field>  #courses=<stream>  #colleges=<stream>  #exams=<exam name>  #search=<words>
 // Older addresses (#find, #career-…, #psychometric) still work.
 
@@ -46,11 +47,14 @@ const ROUTES = {
   market:          { title: 'Salaries and trends', open() { switchTab('market'); } },
   'know-yourself': { title: 'Know Yourself', open() { switchTab('psychometric'); } },
 };
+// Pages drawn whole into the detail view (js/planner.js)
+const PLAIN_PAGES = { 'govt-jobs': jobsPage, months: monthsPage, checklist: checklistPage };
 const ROUTE_ALIASES = { find: 'careers', psychometric: 'know-yourself' };
 
 // Filter values kept with each list, so Back returns to the list as it was left.
 const ROUTE_FIELDS = {
   careers:  ['cg-input', 'cg-subj'],
+  months:   ['mv-group'],
   courses:  ['f-subj', 'f-stream', 'f-search', 'f-noexam', 'f-new'],
   dates:    ['ann-group', 'ann-kind', 'ann-tn'],
   exams:    ['ef-level', 'ef-stream', 'ef-subj', 'ef-search'],
@@ -95,9 +99,14 @@ function openAddress() {
       : name === 'college' ? collegePage(value) || collegeChoicePage(value)
       : name === 'pg-college' ? collegePage(value, 'pg')
       : name === 'exam' ? examPage(value) : name === 'pg-exam' ? examPage(value, 'pg')
-      : name === 'pathway' ? pathwayPage(value) : null;
-    const nav = { career: 'careers', course: 'courses', college: 'colleges', exam: 'exams' }[name];
+      : name === 'pathway' ? pathwayPage(value) : name === 'job' ? jobPage(value) : null;
+    const nav = { career: 'careers', course: 'courses', college: 'colleges', exam: 'exams', job: 'exams' }[name];
     return showDetail(p || missingPage(), p ? nav : '');
+  }
+  if (Object.hasOwn(PLAIN_PAGES, name)) {
+    showDetail(PLAIN_PAGES[name](), 'exams');
+    if (name === 'months') renderMonths();
+    return;
   }
   if (name === 'search') {
     const here = location.hash;
@@ -128,6 +137,7 @@ function restoreFields(name, saved) {
   if (name === 'exams') renderExams();
   if (name === 'dates') renderAnnouncements();
   if (name === 'careers') renderCareers();
+  if (name === 'months') renderMonths();
 }
 function rememberView(name) {
   const fields = {};
