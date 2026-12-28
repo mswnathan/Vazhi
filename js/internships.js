@@ -1,15 +1,15 @@
 // Vazhi — Internships Tab
-// Renders internship cards with type / stream / search filters.
+// Renders internship rows with type / stream / search filters.
 // Data source: data/internships.js → INTERNSHIPS[]
-// Reuses: BS (badge styles) from data/courses.js, sch-t-* CSS classes from scholarships
+// Reuses: vzDropRow() and vzDeadline() from js/scholarships.js
 
 let intFilter = { type: 'all', stream: '', search: '' };
 
 const INT_TYPE_LABEL = {
-  Research:      '🔬 Research',
-  Industrial:    '🏭 Industrial / PSU',
-  Government:    '🏛 Government',
-  International: '✈ International',
+  Research:      'Research',
+  Industrial:    'Industry and public sector',
+  Government:    'Government',
+  International: 'Abroad',
 };
 
 // ── INIT ─────────────────────────────────────────────────────────────────────
@@ -44,89 +44,36 @@ function renderInternships() {
     return true;
   });
 
-  if (stats) {
-    const typTag = typ !== 'all' ? ` · ${INT_TYPE_LABEL[typ] || typ}` : '';
-    const strTag = str ? ` · ${str}` : '';
-    stats.innerHTML = `<b>${filtered.length}</b> internship${filtered.length !== 1 ? 's' : ''}${typTag}${strTag}`;
-  }
-
-  if (!filtered.length) {
-    out.innerHTML = `<div style="text-align:center;padding:40px 16px;color:var(--text3)">No internships match your filters. <button class="btn-reset" style="margin-left:8px" onclick="resetIntFilters()">Reset</button></div>`;
-    return;
-  }
-
-  out.innerHTML = `<div class="sch-t-grid">${filtered.map(intCard).join('')}</div>`;
+  if (stats) stats.textContent = filtered.length === 1 ? '1 internship' : `${filtered.length} internships`;
+  out.innerHTML = filtered.length
+    ? `<ul class="kv-rows kv-drop">${filtered.map(intRow).join('')}</ul>`
+    : '<p>No internship matches all of these. Clear a filter to see more.</p>';
 }
 
-// ── CARD TEMPLATE ─────────────────────────────────────────────────────────────
-
-function intCard(i) {
-  const bs = BS[i.bc] || BS.accent;
-
-  const badge = i.badge
-    ? `<span class="sch-t-badge" style="background:${bs.bg};color:${bs.c};border-color:${bs.bd}">${i.badge}</span>`
-    : '';
-
-  const streamTags = i.ugStream.includes('Any')
-    ? `<span class="sch-t-tag">All streams</span>`
-    : i.ugStream.map(st => `<span class="sch-t-tag">${st}</span>`).join('');
-
-  let deadlineHtml = '';
-  if (i.deadline) {
-    const [y, m, d] = i.deadline.split('-').map(Number);
-    const dlDate = new Date(y, m - 1, d);
-    const today  = new Date(); today.setHours(0, 0, 0, 0);
-    if (today > dlDate) {
-      deadlineHtml = `<span class="sch-t-tag sch-t-dl-past">📅 Applications Closed</span>`;
-    } else {
-      const diff = Math.ceil((dlDate - today) / 86400000);
-      const fmt  = dlDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-      const cls  = diff <= 30 ? ' sch-t-dl-soon' : '';
-      deadlineHtml = `<span class="sch-t-tag${cls}">📅 Apply by ${fmt}</span>`;
-    }
-  } else {
-    deadlineHtml = `<span class="sch-t-tag">📅 Check website for deadline</span>`;
-  }
-
-  const note = i.note
-    ? `<div class="sch-t-note">⚠ ${i.note}</div>`
-    : '';
-
-  return `<div class="sch-t-card" style="border-left-color:${bs.bd}">
-    <div class="sch-t-head">
-      <span class="sch-t-level">${INT_TYPE_LABEL[i.type] || i.type}</span>
-      ${badge}
-    </div>
-    <div class="sch-t-name">${i.name}</div>
-    <div class="sch-t-body">${i.body}</div>
-    <div class="sch-t-for">👤 ${i.for}</div>
-    <div class="sch-t-tags">
-      <span class="sch-t-tag">💰 ${i.stipend}</span>
-      <span class="sch-t-tag">⏱ ${i.duration}</span>
-      <span class="sch-t-tag">📅 ${i.season}</span>
-      ${streamTags}
-      ${deadlineHtml}
-    </div>
-    ${note}
-    <a href="https://${i.website}" target="_blank" rel="noopener" class="sch-t-link">↗ ${i.website}</a>
-  </div>`;
+function intRow(i) {
+  return vzDropRow(i.name, `${i.body}. ${INT_TYPE_LABEL[i.type] || i.type}`, `${i.season}. ${i.stipend}`, [
+    ['Who can apply', pgEsc(i.for)],
+    ['Subjects', pgEsc(i.ugStream.includes('Any') ? 'Any subject' : i.ugStream.join(', '))],
+    ['How long', pgEsc(i.duration)],
+    ['Pay', pgEsc(i.stipend)],
+    ['Deadline', pgEsc(vzDeadline(i.deadline).replace(/^Deadline: /, ''))],
+    ['Note', pgEsc(i.note)],
+  ], [`<a class="kv-btn kv-btn-main" href="https://${pgEsc(i.website)}" target="_blank" rel="noopener">Official website</a>`]);
 }
 
 // ── FILTERS ───────────────────────────────────────────────────────────────────
 
 function setIntFilter(type) {
   intFilter.type = type;
-  document.querySelectorAll('.int-type-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.typ === type)
-  );
+  const sel = document.getElementById('int-type');
+  if (sel) sel.value = type === 'all' ? '' : type;
   renderInternships();
 }
 
 function resetIntFilters() {
   intFilter = { type: 'all', stream: '', search: '' };
-  document.querySelectorAll('.int-type-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.typ === 'all')
-  );
+  const typEl = document.getElementById('int-type');
+  if (typEl) typEl.value = '';
   const strEl  = document.getElementById('int-stream');
   const srchEl = document.getElementById('int-search');
   if (strEl)  strEl.value  = '';

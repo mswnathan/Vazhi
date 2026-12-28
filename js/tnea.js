@@ -109,9 +109,9 @@ function tnCard(item) {
   const latest = item.years[sorted[sorted.length - 1]];
   const trend  = tnTrend(item.years);
   const trendHtml = {
-    harder: '<span class="j-trend j-trend-harder">↑ Cutoff rising</span>',
-    easier: '<span class="j-trend j-trend-easier">↓ Cutoff falling</span>',
-    stable: '<span class="j-trend j-trend-stable">→ Stable</span>',
+    harder: '<span class="j-trend j-trend-harder">Getting harder</span>',
+    easier: '<span class="j-trend j-trend-easier">Getting easier</span>',
+    stable: '<span class="j-trend j-trend-stable">Steady</span>',
   }[trend];
   const yrsLabel = sorted.length > 1 ? `${sorted[0]}–${sorted[sorted.length - 1]}` : sorted[0];
   const latestMark = (latest.cutoff / 100).toFixed(latest.cutoff % 100 === 0 ? 0 : 2);
@@ -122,7 +122,7 @@ function tnCard(item) {
     </div>
     <div class="j-prog">${branch}</div>
     <div class="j-meta">
-      <span class="j-rank-range">Cutoff <b>${latestMark}</b> / 200 (${sorted[sorted.length-1]})</span>
+      <span class="j-rank-range">Cutoff <b>${latestMark}</b> out of 200 in ${sorted[sorted.length-1]}</span>
       ${trendHtml}
     </div>
     <div class="j-spark-row">
@@ -145,7 +145,7 @@ function tnBucket(label, emoji, cls, items) {
     .map(tnCard).join('');
   return `<details class="j-bucket j-bucket-${cls}" open>
     <summary class="j-bucket-hdr">
-      <span>${emoji} ${label}</span>
+      <span>${label}</span>
       <span class="j-bucket-count">${items.length} options</span>
     </summary>
     <div class="j-card-grid">${cards}</div>
@@ -186,10 +186,10 @@ function tnPredict() {
   }
 
   document.getElementById('tn-results').innerHTML =
-    `<div class="j-summary">Cutoff <b>${mark}</b> / 200 — ${total} options found</div>` +
-    tnBucket('Safe', '✅', 'safe',  safe)  +
-    tnBucket('Good Match', '🎯', 'good',  good)  +
-    tnBucket('Reach', '🚀', 'reach', reach);
+    `<div class="j-summary">Cutoff <b>${mark}</b> out of 200: ${total} options. Likely: your mark was above the cutoff in past years. Possible: close to the usual cutoff. A stretch: below it, but not far.</div>` +
+    tnBucket('Likely', '', 'safe',  safe)  +
+    tnBucket('Possible', '', 'good',  good)  +
+    tnBucket('A stretch', '', 'reach', reach);
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -308,7 +308,7 @@ function tnRangeProgBlock(bIdx, rows, fromX100, toX100) {
   return `<div class="j-range-prog">
     <div class="j-range-prog-name">${branch}</div>
     <table class="j-range-table">
-      <thead><tr><th>Community</th><th>Cutoff / 200</th><th>Yr</th></tr></thead>
+      <thead><tr><th>Community</th><th>Cutoff out of 200</th><th>Year</th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
   </div>`;

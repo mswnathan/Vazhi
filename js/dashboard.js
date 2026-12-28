@@ -28,7 +28,7 @@
   function renderSavedColleges(docs) {
     if (!docs.length) {
       return emptyCard('🏛', 'No saved colleges yet',
-        'Browse colleges and tap ♡ Save to build your shortlist.',
+        'Browse colleges and press Save to build your shortlist.',
         'explore.html#colleges', 'Browse colleges →');
     }
     const cards = docs.map(c => `
@@ -47,7 +47,7 @@
   function renderSavedScholarships(docs) {
     if (!docs.length) {
       return emptyCard('💰', 'No saved scholarships yet',
-        'Browse scholarships and tap ♡ Save to track them here.',
+        'Browse scholarships and press Save to track them here.',
         'explore.html#scholarships', 'Browse scholarships →');
     }
     const cards = docs.map(s => {
@@ -67,6 +67,16 @@
     return sectionShell('💰', 'Saved scholarships', docs.length,
       `<div class="dash-list">${cards}</div>`,
       'explore.html#scholarships', 'Find more scholarships →');
+  }
+
+  // Careers and courses saved from their own pages (js/pages.js).
+  function renderSavedPages(title, sub, path, docs) {
+    if (!docs.length) return '';
+    return sectionShell('', title, docs.length, `<div class="dash-list">${docs.map(d => `
+      <div class="dash-card">
+        <div class="dash-card-main"><div class="dash-card-name"><a href="explore.html#${path}/${esc(d.id)}">${esc(d.name)}</a></div></div>
+        <button class="dash-remove" data-sub="${sub}" data-id="${esc(d.id)}" title="Remove">✕</button>
+      </div>`).join('')}</div>`, '', '');
   }
 
   function renderDeadlines(scholarships) {
@@ -147,11 +157,13 @@
     el.innerHTML = `<div class="dash-greeting">Welcome back, <b>${esc(user.displayName || (user.email || '').split('@')[0])}</b> 👋</div>
       <div class="dash-loading">Loading your saved items…</div>`;
 
-    let colleges = [], scholarships = [];
+    let colleges = [], scholarships = [], careers = [], courses = [];
     try {
-      [colleges, scholarships] = await Promise.all([
+      [colleges, scholarships, careers, courses] = await Promise.all([
         VazhiAuth.getSavedDocs('savedColleges'),
-        VazhiAuth.getSavedDocs('savedScholarships')
+        VazhiAuth.getSavedDocs('savedScholarships'),
+        VazhiAuth.getSavedDocs('savedCareers'),
+        VazhiAuth.getSavedDocs('savedCourses')
       ]);
     } catch (e) {
       console.error('[dashboard] load failed', e);
@@ -166,6 +178,8 @@
       `<div class="dash-greeting">Welcome back, <b>${esc(user.displayName || (user.email || '').split('@')[0])}</b> 👋</div>`
       + renderDeadlines(scholarships)
       + renderSavedColleges(colleges)
+      + renderSavedPages('Saved careers', 'savedCareers', 'career', careers)
+      + renderSavedPages('Saved courses', 'savedCourses', 'course', courses)
       + renderSavedScholarships(scholarships)
       + renderReport();
   }
@@ -173,7 +187,7 @@
   function gatedHTML(msg) {
     return `<div class="dash-gate">
       <div class="dash-gate-ico">🔒</div>
-      <h1 class="dash-gate-title">Your Vazhi dashboard</h1>
+      <h1 class="dash-gate-title">Your shortlist</h1>
       <p class="dash-gate-sub">${esc(msg || 'Sign in to see your saved colleges, scholarships, deadlines and career report — all in one place.')}</p>
       ${msg ? '' : '<button class="dash-gate-btn" onclick="if(window.VazhiAuth)VazhiAuth.openModal(\'signin\')">Sign in / Create account</button>'}
       <a class="dash-gate-back" href="index.html">← Back to Vazhi</a>

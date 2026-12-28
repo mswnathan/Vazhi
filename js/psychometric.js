@@ -109,6 +109,13 @@ function psyGateReport() {
 }
 
 // ── LANGUAGE TOGGLE ──────────────────────────────────────────────────────────
+// Shown only when the site offers Tamil (VAZHI_TAMIL in js/shell.js).
+function psyLangBar() {
+  if (!window.VAZHI_TAMIL) return '';
+  return `<div class="psy-lang-bar">
+    <button class="psy-lang-btn" onclick="togglePsyLang()">${psyState.lang === 'en' ? 'தமிழ்' : 'English'}</button>
+  </div>`;
+}
 function togglePsyLang() {
   psyState.lang = psyState.lang === 'en' ? 'ta' : 'en';
   renderPsychometricTab();
@@ -194,7 +201,6 @@ function renderPsychometricIntro() {
     note:L==='en'
       ? 'No right or wrong answers — honest responses give the most accurate results.'
       : 'சரியான அல்லது தவறான பதில்கள் இல்லை — நேர்மையான பதில்கள் மிகவும் துல்லியமான முடிவுகளை தருகின்றன.',
-    lang:L==='en'?'தமிழில் படி':'Read in English',
     gradeQ: L==='en'?'What class are you currently in?':'நீங்கள் தற்போது எந்த வகுப்பில் படிக்கிறீர்கள்?',
     g8_10:  L==='en'?'Class 8 to 10':'Class 8 முதல் 10 வரை',
     g11_12: L==='en'?'Class 11 or 12':'Class 11 அல்லது 12',
@@ -204,9 +210,7 @@ function renderPsychometricIntro() {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${t.lang}</button>
-  </div>
+  ${psyLangBar()}
   <div class="psycho-intro-card">
     <div class="psycho-intro-icon">🧠</div>
     <h1 class="psycho-intro-title">${t.title}</h1>
@@ -303,9 +307,7 @@ function renderInterestQuestion() {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap psycho-test-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${L === 'en' ? 'தமிழ்' : 'English'}</button>
-  </div>
+  ${psyLangBar()}
   ${renderProgressDots()}
   <div class="psy-choice-card">
     <p class="psy-choice-prompt">${prompt}</p>
@@ -400,9 +402,7 @@ function renderTransition(next) {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap psycho-test-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${L === 'en' ? 'தமிழ்' : 'English'}</button>
-  </div>
+  ${psyLangBar()}
   ${renderProgressDots()}
   <div class="psy-transition-screen">
     <div class="psy-transition-icon">${icon}</div>
@@ -439,9 +439,7 @@ function renderFollowupQuestion() {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap psycho-test-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${L === 'en' ? 'தமிழ்' : 'English'}</button>
-  </div>
+  ${psyLangBar()}
   ${renderProgressDots()}
   <div class="psy-followup-card">
     <p class="psy-choice-prompt">${q.q}</p>
@@ -506,9 +504,7 @@ function renderSkillQuestion() {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap psycho-test-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${L === 'en' ? 'தமிழ்' : 'English'}</button>
-  </div>
+  ${psyLangBar()}
   ${renderProgressDots()}
   <div class="psy-skill-card">
     <p class="psy-choice-prompt">${prompt}</p>
@@ -560,9 +556,7 @@ function renderWorkstyleQuestion() {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap psycho-test-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${L === 'en' ? 'தமிழ்' : 'English'}</button>
-  </div>
+  ${psyLangBar()}
   ${renderProgressDots()}
   <div class="psy-choice-card">
     <p class="psy-choice-prompt">${prompt}</p>
@@ -903,9 +897,7 @@ function renderPsychometricResults() {
 
   psyEl().innerHTML = `
 <div class="psycho-wrap psycho-results-wrap">
-  <div class="psy-lang-bar">
-    <button class="psy-lang-btn" onclick="togglePsyLang()">${L === 'en' ? 'தமிழ்' : 'English'}</button>
-  </div>
+  ${psyLangBar()}
 
   <div class="psy-results-hero">
     <div class="psy-results-code-badges">
@@ -952,9 +944,7 @@ function renderPsychometricResults() {
 
 // ── NAVIGATION FROM RESULTS ───────────────────────────────────────────────────
 function openCareerFromPsy(careerId) {
-  switchTab('find');
-  if (typeof setFindMode === 'function') setFindMode('career');
-  if (typeof cgSelectSuggestion === 'function') cgSelectSuggestion(careerId);
+  location.hash = 'career/' + careerId;
 }
 
 function retakePsyTest() {

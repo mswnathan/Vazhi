@@ -78,6 +78,13 @@
   // ── Saved colleges (per-user; localStorage fallback for guests) ──────
   const LS_KEY = 'vazhi_saved_colleges';
   let savedIdsCache = null;  // Set<id> — invalidated on auth change
+  let savedDocsOf = {};      // id → stored document IDs behind it (older saves use a shared ID)
+
+  // js/colleges.js turns an older shared ID into the college it was saved for.
+  // Pages without the college data (dashboard) use the stored ID as it is.
+  function resolveId(savedId, state) {
+    return typeof resolveSavedCollegeId === 'function' ? resolveSavedCollegeId(savedId, state) : [savedId];
+  }
 
   function getLocalSaved() {
     try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (_) { return []; }
@@ -89,9 +96,13 @@
     if (currentUser && db) {
       const snap = await db.collection('users').doc(currentUser.uid)
         .collection('savedColleges').get();
-      savedIdsCache = new Set(snap.docs.map(d => d.id));
+      savedDocsOf = {};
+      snap.docs.forEach(d => resolveId(d.id, (d.data() || {}).state).forEach(id => {
+        (savedDocsOf[id] = savedDocsOf[id] || []).push(d.id);
+      }));
+      savedIdsCache = new Set(Object.keys(savedDocsOf));
     } else {
-      savedIdsCache = new Set(getLocalSaved());
+      savedIdsCache = new Set(getLocalSaved().flatMap(id => resolveId(id)));
     }
     return savedIdsCache;
   }
@@ -105,21 +116,39 @@
     const id = collegeIdOf(college);
     const ids = await getSavedIds();
     if (currentUser && db) {
-      const ref = db.collection('users').doc(currentUser.uid)
-        .collection('savedColleges').doc(id);
-      if (ids.has(id)) { await ref.delete(); ids.delete(id); return false; }
-      await ref.set({
+      const col = db.collection('users').doc(currentUser.uid).collection('savedColleges');
+      if (ids.has(id)) {
+        for (const docId of savedDocsOf[id] || [id]) {
+          // An old save with no state stands for more than one college: give the
+          // others their own entry before removing it, so nothing else is lost.
+          for (const other of ids) {
+            if (other === id || !(savedDocsOf[other] || []).includes(docId)) continue;
+            const rec = typeof collegeById === 'function' && collegeById(other);
+            const c = rec && (rec.ug || rec.pg);
+            if (!c) continue;
+            await col.doc(other).set({
+              name: c.name, short: c.short, state: c.state, district: c.district, type: c.type,
+              savedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            savedDocsOf[other] = [other];
+          }
+          await col.doc(docId).delete();
+        }
+        delete savedDocsOf[id]; ids.delete(id); return false;
+      }
+      await col.doc(id).set({
         name: college.name, short: college.short, state: college.state,
         district: college.district, type: college.type,
         savedAt: firebase.firestore.FieldValue.serverTimestamp()
       });
-      ids.add(id); return true;
+      savedDocsOf[id] = [id]; ids.add(id); return true;
     }
     if (ids.has(id)) { ids.delete(id); setLocalSaved([...ids]); return false; }
     ids.add(id); setLocalSaved([...ids]); return true;
   }
 
   function collegeIdOf(c) {
+    if (typeof collegeId === 'function') return collegeId(c);
     return (c.short || c.name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
   }
 
@@ -155,7 +184,7 @@
     }
 
     if (document.getElementById('vz-auth-btn')) return;
-    const nav = document.querySelector('header.site-header .header-inner');
+    const nav = document.getElementById('kv-auth');  // in the More menu, js/shell.js
     if (!nav) return;
     const btn = document.createElement('button');
     btn.id = 'vz-auth-btn';
@@ -170,7 +199,7 @@
       <div class="vz-user-menu-name" id="vz-user-menu-name"></div>
       <div class="vz-user-menu-email" id="vz-user-menu-email"></div>
       <hr>
-      <a class="vz-user-menu-link" href="dashboard.html">📋 My Dashboard</a>
+      <a class="vz-user-menu-link" href="dashboard.html">My shortlist</a>
       <button onclick="VazhiAuth.signOut()">Sign out</button>`;
     document.body.appendChild(menu);
     document.addEventListener('click', e => {
@@ -187,14 +216,14 @@
     if (!btn) return;
     if (currentUser) {
       const initial = (currentUser.displayName || currentUser.email || '?')[0].toUpperCase();
-      btn.innerHTML = `<span class="vz-auth-avatar">${initial}</span>`;
+      btn.innerHTML = `<span class="vz-auth-avatar">${initial}</span> My account`;
       btn.classList.add('signed-in');
       const nm = document.getElementById('vz-user-menu-name');
       const em = document.getElementById('vz-user-menu-email');
       if (nm) nm.textContent = currentUser.displayName || currentUser.email.split('@')[0];
       if (em) em.textContent = currentUser.email || '';
     } else {
-      btn.innerHTML = `<span class="vz-auth-icon">👤</span><span class="vz-auth-label">Sign in</span>`;
+      btn.innerHTML = 'Sign in';
       btn.classList.remove('signed-in');
     }
   }
@@ -204,7 +233,7 @@
     const btn = document.getElementById('vz-auth-btn');
     const r = btn.getBoundingClientRect();
     m.style.top = (r.bottom + 8) + 'px';
-    m.style.right = (window.innerWidth - r.right) + 'px';
+    m.style.left = Math.max(12, Math.min(r.left, window.innerWidth - 240)) + 'px';
     m.classList.toggle('open');
   }
 
@@ -235,7 +264,7 @@
     <div class="vz-auth-modal" id="vz-auth-modal" onclick="if(event.target===this)VazhiAuth.closeModal()">
       <div class="vz-auth-box">
         <button class="vz-auth-x" onclick="VazhiAuth.closeModal()">✕</button>
-        <div class="vz-auth-title">Welcome to Vazhi வழி</div>
+        <div class="vz-auth-title">Welcome to Kalvi Vazhi</div>
         <div class="vz-auth-sub">Sign in to save colleges, track your psychometric report, and personalise your career guide.</div>
 
         <div class="vz-auth-tabs">

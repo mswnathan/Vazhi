@@ -3,555 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vazhi வழி — Every Dream Has More Than One Path | kalvivazhi.in</title>
-<meta name="description" content="Vazhi (KalviVazhi — kalvivazhi.in): free career guidance for students after Class 12. Explore UG courses, entrance exams, and 1,800+ government, aided and merit-based colleges across India — no private-college promotion, ever.">
+<title>Kalvi Vazhi — Every dream has more than one path</title>
+<meta name="description" content="Vazhi (KalviVazhi — kalvivazhi.in): free career guidance for students after Class 12. Explore UG courses, entrance exams, and government, aided and merit-based colleges across India — no private-college promotion, ever.">
 <link rel="canonical" href="https://kalvivazhi.in/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#1A1F4D">
+<meta name="theme-color" content="#0A306F">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vazhi வழி">
-<meta property="og:title" content="Vazhi வழி — Every Dream Has More Than One Path">
+<meta property="og:site_name" content="Kalvi Vazhi">
+<meta property="og:title" content="Kalvi Vazhi — Every dream has more than one path">
 <meta property="og:description" content="Free career guidance for students after Class 12. Government, aided and merit-based colleges only — built to help students, not sell courses.">
 <meta property="og:url" content="https://kalvivazhi.in/">
 <meta property="og:image" content="https://kalvivazhi.in/images/og-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/auth.css?v=1">
-<style>
-:root{
-  --bg:#FAF8F3; --surface:#FFFFFF; --surface2:#F2EFE8; --surface3:#E8E4DA;
-  --border:#E0DBD0; --border2:#C9C3B5;
-  --text:#1C1A14; --text2:#4A4640; --text3:#6F6A5F;
-  --brand:#D4580A; --brand-dk:#A83E00; --brand-bg:#FFF3E8; --brand-border:#F2C4A0;
-  --accent:#0A7B72; --accent-dk:#065750; --accent-bg:#E6F7F6; --accent-border:#9FD9D5;
-  --blue:#1A4DD6; --blue-bg:#EBF0FF; --green:#0D6640; --green-bg:#E8F8EF;
-  --amber:#855100; --amber-bg:#FFF5E0; --purple:#581F9E; --purple-bg:#F2EBFF;
-  --coral:#BC2D12; --coral-bg:#FFEDE8; --red:#C62828; --red-bg:#FDECEA;
-  --rose:#9B1B5A; --rose-bg:#FFEBF3;
-  --r:10px; --r-lg:16px; --r-xl:24px;
-  --shadow-sm:0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
-  --shadow:0 2px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.05);
-}
-*{box-sizing:border-box;margin:0;padding:0;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
-.site-header :focus-visible,.nav-drawer :focus-visible{outline-color:#FFD9A8}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
-.serif{font-family:'Fraunces',Georgia,serif}
-.ta{font-family:'Noto Sans Tamil',sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-
-
-.site-header{background:linear-gradient(135deg,#1A1F4D 0%,#2C3580 100%);border-bottom:none;position:sticky;top:0;z-index:40}
-.header-inner{max-width:1000px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:14px}
-.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#F07020,#D4580A);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Tamil';font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(212,88,10,0.5);flex-shrink:0}
-.logo-row{display:flex;align-items:center;gap:10px}
-.logo-en{font-family:'Fraunces';font-weight:700;font-size:20px;line-height:1;color:#fff;letter-spacing:-.3px}
-.logo-ta{font-family:'Noto Sans Tamil';color:#FFD9A8;font-size:11px;font-weight:600;letter-spacing:.02em;margin-top:1px}
-.header-cta{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.3);font:inherit;font-weight:600;font-size:.88rem;padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;margin-left:6px}
-.header-cta:hover{background:rgba(255,255,255,.25)}
-
-/* Hamburger button — opens the nav drawer. The Sign in button (.vz-auth-btn,
-   injected by auth.js after this element) is overridden below to sit in this
-   flex row instead of position:fixed, so no viewport reserve is needed.
-   Labelled "Menu" (not just an icon) and placed as the outermost/rightmost
-   item — order:2 puts it after .vz-auth-btn (order:1) regardless of DOM
-   injection order — so it's easy to spot on first visit. */
-.hamburger-btn{
-  background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55);
-  border-radius:999px;display:inline-flex;align-items:center;gap:6px;
-  padding:9px 16px;font:700 14px 'Plus Jakarta Sans',sans-serif;
-  cursor:pointer;flex-shrink:0;transition:background .15s;
-  margin-left:6px;order:2;white-space:nowrap;
-}
-.hamburger-btn .hamburger-icon{font-size:16px;line-height:1}
-.hamburger-btn:hover,.hamburger-btn.active{background:rgba(255,255,255,.3)}
-.vz-auth-btn{position:static;top:auto;right:auto;z-index:auto;margin-left:auto;flex-shrink:0;order:1}
-.hamburger-btn:hover{background:rgba(255,255,255,.22)}
-.hamburger-btn.active{background:rgba(255,255,255,.28)}
-
-/* Nav drawer — secondary sections (Know Yourself, Scholarships, Internships, Market).
-   Opens from the right, same side as the hamburger button. */
-.nav-drawer-overlay{
-  position:fixed;inset:0;background:rgba(20,20,40,.45);
-  opacity:0;visibility:hidden;transition:opacity .2s;z-index:300;
-}
-.nav-drawer-overlay.open{opacity:1;visibility:visible}
-.nav-drawer{
-  position:fixed;top:0;right:0;bottom:0;width:260px;max-width:80vw;
-  background:var(--surface);z-index:301;box-shadow:-2px 0 16px rgba(0,0,0,.15);
-  transform:translateX(100%);transition:transform .25s ease;
-  display:flex;flex-direction:column;padding:8px 0;overflow-y:auto;
-}
-.nav-drawer.open{transform:translateX(0)}
-.nav-drawer-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 18px 10px;border-bottom:1px solid var(--border);margin-bottom:6px;
-}
-.nav-drawer-title{font-weight:700;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
-.nav-drawer-close{background:none;border:none;font-size:18px;color:var(--text3);cursor:pointer;padding:4px}
-.nav-drawer-item{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  background:none;border:none;padding:12px 18px;font-size:14px;font-family:inherit;
-  color:var(--text);cursor:pointer;transition:background .15s;
-}
-.nav-drawer-item:hover{background:var(--surface2)}
-a.nav-drawer-item{text-decoration:none}
-.nav-drawer-sep{border-top:1px solid var(--border);margin:6px 0}
-
-
-/* HERO */
-.hero{padding:28px 0 14px;text-align:center;background:radial-gradient(1100px 420px at 50% -140px, var(--brand-bg), transparent 70%)}
-.hero .ta-big{font-family:'Noto Sans Tamil';color:var(--brand);font-size:1.1rem;font-weight:600;margin-bottom:6px}
-.hero h1{font-family:'Fraunces';font-weight:600;font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:12px}
-.hero h1 em{font-style:italic;color:var(--brand)}
-.hero .ask{font-size:1.22rem;color:var(--text2);font-weight:500;margin-bottom:5px}
-.hero .ask b{color:var(--text);font-weight:700}
-.hero .nudge{font-size:.92rem;color:var(--text3);margin-bottom:18px}
-.hero .hero-why{font-size:.96rem;color:var(--text2);font-weight:500;max-width:52ch;margin:0 auto 20px}
-.hero .hero-why b{color:var(--brand-dk);font-weight:700}
-.hero .hero-id{font-size:.95rem;color:var(--text2);max-width:56ch;margin:0 auto 3px}
-.hero .hero-id b{color:var(--brand-dk);font-weight:700}
-.hero .hero-id.ta{font-size:.9rem;color:var(--text3);margin-bottom:16px}
-
-.escape{max-width:440px;margin:0 auto 24px;display:flex;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:var(--shadow-sm)}
-.escape input{flex:1;border:none;background:transparent;font:inherit;font-size:.95rem;color:var(--text);outline:none}
-.escape input::placeholder{color:var(--text3)}
-.escape button{border:none;background:var(--text);color:#fff;font:inherit;font-weight:600;font-size:.85rem;padding:9px 16px;border-radius:999px;cursor:pointer}
-
-.mode-x{margin-top:16px;font-size:.88rem;color:var(--text3)}
-.lane-outs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.lane-out{flex:1 1 260px;display:flex;flex-direction:column;gap:3px;text-decoration:none;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:14px 18px;transition:border-color .15s,box-shadow .15s,transform .15s}
-.lane-out:hover{border-color:var(--brand);box-shadow:var(--shadow-sm);transform:translateY(-2px)}
-.lane-out .lo-lbl{font-size:.82rem;color:var(--text3);font-weight:600}
-.lane-out .lo-cta{font-size:.98rem;color:var(--brand-dk);font-weight:700}
-
-/* Persona strip — "I am a…" quick entry */
-.persona{padding:2px 0 26px}
-.p-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.p-lbl{font-weight:700;font-size:.95rem;color:var(--text2)}
-.p-chip{border:1.5px solid var(--border2);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
-.p-chip:hover{border-color:var(--brand);color:var(--brand-dk)}
-.p-chip.active{background:var(--text);border-color:var(--text);color:#fff}
-.p-panel{max-width:720px;margin:18px auto 0;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:20px 22px;text-align:left;box-shadow:var(--shadow-sm)}
-.p-panel h3{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;margin-bottom:8px}
-.p-panel p{font-size:.93rem;color:var(--text2)}
-.p-panel ul{margin:10px 0 0 18px;font-size:.93rem;color:var(--text2)}
-.p-panel li{margin-bottom:8px}
-.p-panel a{color:var(--brand-dk);font-weight:600}
-.mode-x a{color:var(--brand-dk);font-weight:600;text-decoration:underline}
-
-/* Course lanes — Core / Newly introduced / Niche */
-.lanes-hdr{font-size:1.45rem;margin-bottom:8px}
-.lanes-sub{font-size:.95rem;color:var(--text2);max-width:58ch;margin:0 auto 20px}
-.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;text-align:left}
-.lane{position:relative;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:20px 18px;cursor:pointer;font:inherit;color:inherit;text-align:left;transition:transform .18s,box-shadow .18s,border-color .18s}
-.lane:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--brand-border)}
-.lane.on{border-color:var(--brand);background:linear-gradient(160deg,var(--brand-bg),#fff)}
-.lane .l-ico{font-size:1.7rem;display:block;margin-bottom:8px}
-.lane .l-ttl{display:block;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.15rem;line-height:1.2;margin-bottom:6px}
-.lane .l-sub{display:block;font-size:.85rem;color:var(--text2);line-height:1.45}
-.lane .l-eg{display:block;margin-top:9px;font-size:.78rem;color:var(--text3);font-weight:500}
-.lane-panel{margin-top:16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:20px 22px;text-align:left;box-shadow:var(--shadow-sm)}
-.lp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-.lp-head h3{font-family:'Fraunces',Georgia,serif;font-size:1.2rem}
-.lp-note{font-size:.88rem;color:var(--text2);margin-bottom:14px}
-.lp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.lp-row{display:block;text-align:left;font:inherit;color:inherit;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
-.lp-row:hover{border-color:var(--brand);background:var(--brand-bg)}
-.lp-nm{font-weight:700;font-size:.92rem}
-.lp-exam{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent-dk);background:var(--accent-bg);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:1px}
-.lp-why{display:block;font-size:.84rem;color:var(--text2);margin-top:4px;line-height:1.45}
-.lp-go{display:block;font-size:.78rem;font-weight:600;color:var(--brand-dk);margin-top:6px}
-.lp-all{margin-top:14px;text-align:center}
-.lp-all a{color:var(--brand-dk);font-weight:600;font-size:.9rem}
-
-.sec{padding:50px 0;border-top:1px solid var(--border)}
-.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
-.sec h2{font-family:'Fraunces';font-weight:600;font-size:1.7rem;margin-bottom:6px}
-.sec .sub{color:var(--text2);margin-bottom:24px;font-size:1rem;max-width:62ch}
-.sec .sub+.sub{margin-top:-14px}
-/* homepage announcements (key dates) */
-.ann-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:6px}
-.ann-card{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:15px 16px;box-shadow:var(--shadow-sm)}
-.ann-ico{font-size:1.5rem;flex-shrink:0}
-.ann-body{flex:1;min-width:0}
-.ann-date{font-size:.78rem;font-weight:700;color:var(--brand-dk)}
-.ann-tent{font-size:.62rem;font-weight:700;color:var(--amber);background:var(--amber-bg);border-radius:999px;padding:1px 7px;margin-left:6px;text-transform:uppercase;letter-spacing:.03em}
-.ann-level-badge{font-size:.62rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
-.ann-level-national{color:#1A4DD6;background:#EBF0FF}
-.ann-level-state{color:#0A686F;background:#E5FAFB}
-.ann-ttl{font-weight:700;font-size:.95rem;margin:3px 0 3px}
-.ann-desc{font-size:.83rem;color:var(--text2);line-height:1.4}
-.ann-note{margin-top:14px;font-size:.8rem;color:var(--text3);font-style:italic}
-/* key dates: two sections — open & upcoming / already closed */
-.ann-sec-hdr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:4px 0 10px}
-.ann-sec-title{font-weight:800;font-size:1.02rem;color:var(--text)}
-.ann-sec-count{font-size:.72rem;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--bg2);color:var(--text3)}
-.ann-sec-sub{font-size:.8rem;color:var(--text3);flex-basis:100%}
-.ann-sec-closed{margin-top:30px}
-.ann-sec-closed .ann-sec-title{color:#B91C1C}
-.ann-more{margin-top:12px;text-align:center}
-.ann-more button{background:none;border:1px solid var(--border);color:var(--text2);font-weight:600;font-size:.82rem;font-family:inherit;padding:7px 16px;border-radius:999px;cursor:pointer}
-.ann-more button:hover{border-color:var(--brand-dk);color:var(--brand-dk)}
-.ann-card-closed{opacity:.72;background:var(--bg2)}
-.ann-card-closed .ann-ttl{color:var(--text2)}
-.ann-closed-tag{font-size:.62rem;font-weight:700;color:#B91C1C;background:#FEF0F0;border-radius:999px;padding:1px 7px;margin-left:6px;text-transform:uppercase;letter-spacing:.03em}
-/* who is Vazhi */
-.who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:6px}
-.who-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 17px;box-shadow:var(--shadow-sm)}
-.who-card .who-ico{font-size:1.5rem}
-.who-card h4{font-size:.98rem;font-weight:700;margin:7px 0 3px}
-.who-card p{font-size:.84rem;color:var(--text2);line-height:1.4}
-.who-ta{margin-top:18px;font-size:.95rem;color:var(--text2);background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-lg);padding:15px 18px;line-height:1.75}
-.mission-lead{font-family:'Fraunces';font-size:clamp(1.2rem,2.4vw,1.65rem);font-weight:600;font-style:italic;color:var(--text);margin:0 auto 14px;max-width:38ch;line-height:1.25}
-.mission-body{font-size:.95rem;color:var(--text2);max-width:62ch;margin:0 auto;line-height:1.7}
-.stat-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;margin:22px auto 0;max-width:640px}
-.stat{display:flex;flex-direction:column;align-items:center;min-width:88px}
-.stat-n{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--brand-dk);line-height:1}
-.stat-l{font-size:.78rem;color:var(--text3);font-weight:600;margin-top:3px}
-.stat-badge{justify-content:center;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:700;color:var(--text2)}
-.action-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-.act-btn{font:inherit;font-weight:700;font-size:.93rem;padding:12px 22px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s;white-space:nowrap;line-height:1}
-.act-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.act-primary,.act-secondary,.act-outline{background:var(--surface);color:var(--text);border:2px solid var(--border2)}
-.act-primary:hover{background:#1A1F4D;color:#fff;border-color:#1A1F4D}
-.act-secondary:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
-.act-outline:hover{background:#1A1F4D;color:#fff;border-color:#1A1F4D}
-footer{padding:32px 0 54px;text-align:center;color:var(--text3);font-size:.85rem;border-top:1px solid var(--border)}
-.footer-main{margin-bottom:12px}
-.footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:8px}
-.footer-links a{color:var(--text3);text-decoration:none;font-size:.85rem;transition:color .2s}
-.footer-links a:hover{color:var(--brand)}
-.footer-contact-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);opacity:.6;margin-top:16px;margin-bottom:4px}
-
-@media(max-width:640px){.sj,.path-cards{grid-template-columns:1fr}}
-.site-logo-img{height:41px;width:auto;display:block;flex-shrink:0}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Tiro+Tamil&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body>
+<script src="js/shell.js?v=3"></script>
+<script src="js/search.js?v=3" defer></script>
 
+<main class="kv-home">
+  <figure class="kv-hero">
+    <img src="images/photos/home-cycling.jpg" srcset="images/photos/home-cycling-800.jpg 800w, images/photos/home-cycling.jpg 1280w" sizes="100vw"
+         width="1280" height="853" alt="Schoolgirls in white uniforms cycling along a road">
+    <figcaption>Photo: <a href="https://commons.wikimedia.org/?curid=34331835" target="_blank" rel="noopener">Biswarup Ganguly, CC BY 3.0</a></figcaption>
+  </figure>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="logo-row">
-      <img src="images/logo/kalvi-vazhi-symbol-reversed.svg" alt="Kalvi Vazhi" class="site-logo-img" width="56" height="40" style="height:40px;width:auto;display:block;flex-shrink:0">
+  <section class="kv-in kv-start">
+    <h1>Every dream has more than one path.</h1>
+    <div class="kv-choices">
+      <a href="explore.html#careers"><span><strong>I know what I want to be</strong><small>See the path to that career</small></span><b aria-hidden="true">→</b></a>
+      <a href="explore.html#finder"><span><strong>I know my subjects</strong><small>See the courses open to you</small></span><b aria-hidden="true">→</b></a>
+      <a href="explore.html#know-yourself"><span><strong>I'm not sure yet</strong><small>Take the free Know Yourself interest test</small></span><b aria-hidden="true">→</b></a>
     </div>
-    <button id="nav-drawer-btn" class="hamburger-btn" onclick="toggleNavDrawer()" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><span class="hamburger-icon">☰</span><span class="hamburger-label">Menu</span></button>
+  </section>
+
+  <section class="kv-band"><div class="kv-in">
+    <h2>Careers few people tell you about</h2>
+    <p class="kv-names">
+      <a href="explore.html#career/marine-biologist">Marine Biologist</a>
+      <a href="explore.html#career/footwear-designer">Footwear Designer</a>
+      <a href="explore.html#career/geologist">Geologist</a>
+      <a href="explore.html#career/actuary">Actuary</a>
+      <a href="explore.html#career/sailor">Merchant Navy Officer</a>
+      <a href="explore.html#career/forensic-science">Forensic Scientist</a>
+    </p>
+  </div></section>
+
+  <div class="kv-in kv-pair">
+    <section id="keyDates">
+      <h2>Next dates for Class 12</h2>
+      <div class="kv-dates" id="next-dates"></div>
+      <a class="kv-more-link" href="explore.html#dates">All exam dates</a>
+    </section>
+    <section>
+      <h2>Find a college</h2>
+      <figure class="kv-shot">
+        <img src="images/photos/anna-university-ceg.jpg" alt="Main building of the College of Engineering, Guindy" width="1000" height="666" loading="lazy">
+        <figcaption>Anna University, Chennai. Photo: <a href="https://commons.wikimedia.org/?curid=51715543" target="_blank" rel="noopener">Sivahari, CC BY-SA 4.0</a></figcaption>
+      </figure>
+      <p>Government, aided and merit-based colleges only. No college pays to appear here.</p>
+      <a class="kv-more-link" href="explore.html#colleges">Choose a state and course</a>
+    </section>
   </div>
-</header>
 
-<div id="nav-drawer-overlay" class="nav-drawer-overlay" onclick="closeNavDrawer()"></div>
-<aside id="nav-drawer" class="nav-drawer" aria-hidden="true">
-  <div class="nav-drawer-head">
-    <span class="nav-drawer-title">Menu</span>
-    <button class="nav-drawer-close" onclick="closeNavDrawer()" aria-label="Close menu">✕</button>
-  </div>
-  <a class="nav-drawer-item" href="explore.html#find">🔍 Search a Career</a>
-  <a class="nav-drawer-item" href="explore.html#courses">📚 What Next?</a>
-  <a class="nav-drawer-item" href="explore.html#after-ug">🎓 After UG</a>
-  <div class="nav-drawer-sep" role="separator"></div>
-  <a class="nav-drawer-item" href="explore.html#psychometric">🧠 Know Yourself</a>
-  <a class="nav-drawer-item" href="explore.html#scholarships">💰 Scholarships</a>
-  <a class="nav-drawer-item" href="explore.html#internships">🌐 Internships</a>
-  <a class="nav-drawer-item" href="explore.html#market">📈 Salaries &amp; Trends</a>
-  <a class="nav-drawer-item" href="exam-reference.html">📊 Exam Landscape</a>
-  <div class="nav-drawer-sep" role="separator"></div>
-  <a class="nav-drawer-item" href="dashboard.html">📋 My Dashboard</a>
-  <a class="nav-drawer-item" href="about.html">ℹ️ About Vazhi</a>
-</aside>
+  <section class="kv-in kv-fields-sec">
+    <h2>Explore by field</h2>
+    <nav class="kv-fields" aria-label="Fields of study">
+      <a href="explore.html#courses=Engineering">Engineering</a>
+      <a href="explore.html#courses=Medical">Medical</a>
+      <a href="explore.html#courses=Arts+Science">Arts and Science</a>
+      <a href="explore.html#courses=Agriculture">Agriculture</a>
+      <a href="explore.html#courses=Law">Law</a>
+      <a href="explore.html#courses=Design">Design</a>
+      <a href="explore.html#courses=Commerce">Commerce</a>
+      <a href="explore.html#career/teacher">Teaching</a>
+    </nav>
+  </section>
 
-<!-- Mission -->
-<section class="sec" id="whoSec" style="padding:40px 0 36px;border-top:none;text-align:center">
-  <div class="wrap">
-    <img src="images/logo/kalvi-vazhi-stacked.png" width="400" height="351" alt="Kalvi Vazhi" style="max-width:280px;width:80%;height:auto;display:block;margin:0 auto 22px">
-    <h1 class="serif" style="margin-bottom:14px;font-size:1.55rem;font-weight:600">Built to help students, not sell courses.</h1>
-    <p class="mission-lead">Every dream has more than one path.</p>
-    <p class="mission-body">Most students hear about only a handful of careers. Vazhi helps students and parents discover the many options at government and merit-based institutions across India — and choose with confidence.</p>
-    <div class="stat-strip" aria-label="What Vazhi covers">
-      <div class="stat"><span class="stat-n">70+</span><span class="stat-l">UG courses</span></div>
-      <div class="stat"><span class="stat-n">1,800+</span><span class="stat-l">colleges</span></div>
-      <div class="stat"><span class="stat-n">90+</span><span class="stat-l">entrance exams</span></div>
-      <div class="stat stat-badge"><span>✓ Government &amp; merit-based only</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- Persona strip — "I am a…" quick entry for parents & teachers.
-     Student is the default journey (dream grid below); the other two open
-     short guidance panels so those visitors aren't left without a path. -->
-<section class="persona" aria-label="Choose who you are">
-  <div class="wrap" style="text-align:center">
-    <div class="p-row">
-      <span class="p-lbl">I'm here as a…</span>
-      <button class="p-chip active" data-p="student" onclick="setPersona('student',this)" aria-pressed="true">🎓 Student</button>
-      <button class="p-chip" data-p="parent" onclick="setPersona('parent',this)" aria-pressed="false">👨‍👩‍👧 Parent</button>
-      <button class="p-chip" data-p="teacher" onclick="setPersona('teacher',this)" aria-pressed="false">🏫 Teacher / Counsellor</button>
-    </div>
-
-    <div class="p-panel" id="p-panel-parent" hidden>
-      <h3>For parents · பெற்றோருக்கு</h3>
-      <p>Vazhi lists <b>only government, aided and merit-based institutions</b>. No college pays to appear here, and we have nothing to sell — what your child sees is chosen on merit alone.</p>
-      <ul>
-        <li>📅 <a href="#keyDates">Check upcoming exam &amp; application dates</a> — the deadlines that decide admissions.</li>
-        <li>📚 <a href="explore.html#courses">Browse courses &amp; colleges</a> — filter by your child's Class 12 subjects to see every realistic option.</li>
-        <li>💰 <a href="explore.html#scholarships">See scholarships</a> — fee waivers mean a low-income family can study at an IIT almost free.</li>
-        <li>🧠 <a href="explore.html#psychometric">Have your child take the Know Yourself test</a> — 12 minutes, available in Tamil, gives a printable career report you can discuss together.</li>
-      </ul>
-      <p style="margin:10px 0 0">A government or aided college seat usually costs a fraction of a private one — often with stronger faculty, alumni and placements. Your child has more good options than you may have heard.</p>
-    </div>
-
-    <div class="p-panel" id="p-panel-teacher" hidden>
-      <h3>For teachers &amp; counsellors</h3>
-      <p>Everything on Vazhi is free to use in your classroom or counselling sessions.</p>
-      <ul>
-        <li>🔍 <a href="explore.html#find">Career guide</a> — type any career a student names and get the Class 12 subjects → exam → college path for it.</li>
-        <li>📅 <a href="#keyDates">Key dates</a> — ready-made content for your notice board announcements.</li>
-        <li>🧠 <a href="explore.html#psychometric">Know Yourself test</a> — a Holland RIASEC interest test students can take on any phone, in English or Tamil.</li>
-        <li>📖 <a href="explore.html">Glossary</a> — 40 admission terms (NIRF, LPA, lateral entry…) explained in English and Tamil, via the "Key Terms" button.</li>
-      </ul>
-      <p style="margin:10px 0 0">Suggestions or corrections from educators are very welcome — write to <a href="mailto:kalvivazhi@gmail.com">kalvivazhi@gmail.com</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="hero" id="exploreSection">
-  <div class="wrap">
-    <!-- Course lanes — Core / Newly introduced / Niche. Replaces the dream grid.
-         Deliberately makes NO salary promises: pay depends on the student's skill
-         and approach; lanes describe a course's character, not its outcome. -->
-    <div id="lanesSec">
-      <h2 class="serif lanes-hdr">Which course should I choose?</h2>
-      <p class="lanes-sub">No course guarantees a salary — your skills and consistency decide that.
-      Some careers pay from day one, others grow with experience.
-      What courses really differ in is <b>how proven, how new, or how uncrowded</b> they are.</p>
-      <div class="lanes" id="lanesGrid"></div>
-      <div class="lane-panel" id="lanePanel" hidden></div>
-      <!-- Escape hatches flanking the lanes: one for the most-decided student
-           (search a known career), one for the least-decided (interest test). -->
-      <div class="lane-outs">
-        <a class="lane-out" href="explore.html#find">
-          <span class="lo-lbl">Already know your career?</span>
-          <span class="lo-cta">🔍 Search a Career →</span>
-        </a>
-        <a class="lane-out" href="explore.html#psychometric">
-          <span class="lo-lbl">Not sure at all?</span>
-          <span class="lo-cta">🧠 Take the 12-min Know Yourself test →</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Key dates (upcoming exams / results / deadlines) -->
-<section class="sec" id="keyDates">
-  <div class="wrap">
-    <div class="sec-label">📢 Key dates</div>
-    <h2 class="serif">Upcoming exams, results &amp; deadlines</h2>
-    <p class="sub">The dates that matter for getting into a UG course (after Class 12) or a PG programme (after graduation).</p>
-    <div class="ann-sec-hdr" id="annOpenHdr"></div>
-    <div class="ann-list" id="annList"></div>
-    <div class="ann-more" id="annMore" style="display:none"><button type="button" id="annMoreBtn"></button></div>
-    <div class="ann-sec-hdr ann-sec-closed" id="annClosedHdr" style="display:none"></div>
-    <div class="ann-list ann-list-closed" id="annClosedList" style="display:none"></div>
-    <p class="ann-note">Dates are indicative — always confirm on the official website before applying.</p>
-  </div>
-</section>
-
-
+  <!-- Opened by the "For parents" and "For teachers" links in the footer -->
+  <section class="kv-in kv-guide" id="parents">
+    <h2>For parents</h2>
+    <p>Kalvi Vazhi lists only government, aided and merit-based institutions. No college pays to appear here, and we have nothing to sell.</p>
+    <ul class="kv-rows">
+      <li><a href="explore.html#dates"><span><strong>Exam and application dates</strong><small>The deadlines that decide admissions</small></span><b aria-hidden="true">→</b></a></li>
+      <li><a href="explore.html#courses"><span><strong>Courses</strong><small>Filter by your child's Class 12 subjects to see every realistic option</small></span><b aria-hidden="true">→</b></a></li>
+      <li><a href="explore.html#scholarships"><span><strong>Scholarships</strong><small>Fee waivers mean a low-income family can study at an IIT almost free</small></span><b aria-hidden="true">→</b></a></li>
+      <li><a href="explore.html#know-yourself"><span><strong>Know Yourself test</strong><small>12 minutes, with a printable career report you can discuss together</small></span><b aria-hidden="true">→</b></a></li>
+    </ul>
+    <p>A government or aided college seat usually costs a fraction of a private one, often with stronger faculty, alumni and placements. Your child has more good options than you may have heard.</p>
+  </section>
+  <section class="kv-in kv-guide" id="teachers">
+    <h2>For teachers and counsellors</h2>
+    <p>Everything here is free to use in your classroom or counselling sessions.</p>
+    <ul class="kv-rows">
+      <li><a href="explore.html#careers"><span><strong>Careers</strong><small>Type any career a student names to see the subjects, exam and college path for it</small></span><b aria-hidden="true">→</b></a></li>
+      <li><a href="explore.html#dates"><span><strong>Key dates</strong><small>Ready-made content for your notice board</small></span><b aria-hidden="true">→</b></a></li>
+      <li><a href="explore.html#know-yourself"><span><strong>Know Yourself test</strong><small>A Holland RIASEC interest test students can take on any phone</small></span><b aria-hidden="true">→</b></a></li>
+      <li><a href="explore.html#key-terms"><span><strong>Key terms</strong><small>Admission terms such as NIRF, LPA and lateral entry in plain English</small></span><b aria-hidden="true">→</b></a></li>
+    </ul>
+    <p>Suggestions and corrections from educators are very welcome: <a href="mailto:kalvivazhi@gmail.com">kalvivazhi@gmail.com</a>.</p>
+  </section>
+</main>
 
 <script src="data/announcements.js"></script>
-<script src="data/career-guide.js"></script>
-
-<footer>
-  <div class="footer-main">Vazhi வழி — guidance for students after Class 12 · government, aided &amp; merit-based institutions · kalvivazhi.in</div>
-  <div class="footer-contact-label">Get in touch</div>
-  <div class="footer-links">
-    <a href="mailto:kalvivazhi@gmail.com">✉️ kalvivazhi@gmail.com</a>
-    <a href="https://instagram.com/kalvivazhi.in" target="_blank" rel="noopener">📸 @kalvivazhi.in</a>
-    <a href="about.html">ℹ️ About Vazhi</a>
-    <a href="privacy.html">🔒 Privacy</a>
-  </div>
-</footer>
-
-<script>
-/* ───────── COURSE LANES — Core / Newly introduced / Niche ─────────
-   Curated from data/courses.js entries. `q` is the search string handed to the
-   course explorer (must substring-match the course entry there).
-   Copy rule: describe a course's CHARACTER — never promise pay or placement. */
-const LANES=[
-  {id:'core',ico:'🏛',ttl:'Core courses',
-   sub:'Time-tested degrees with deep, well-understood job ecosystems. Everyone knows these paths — because they work.',
-   eg:'MBBS · B.Tech · B.Com · Nursing · Law',
-   note:'Proven ecosystems: established syllabi, large alumni networks, clear govt & private recruitment pipelines. Competition is highest here — because everyone knows them.',
-   courses:[
-     {nm:'MBBS',exam:'NEET UG',q:'MBBS',why:'The classic medical path — govt colleges cost a fraction of private ones.'},
-     {nm:'B.Tech / B.E — Engineering',exam:'JEE / State CET',q:'B.Tech',why:'Core branches (mech, civil, EEE, ECE, CS) — the institute matters as much as the branch.'},
-     {nm:'B.Sc Nursing',exam:'Merit / NEET',q:'B.Sc Nursing',why:'Steady demand in govt and private hospitals, in India and abroad.'},
-     {nm:'B.Com + CA route',exam:'Merit / CA Foundation',q:'CA — Chartered',why:'Commerce backbone — CA/CS/CMA professional routes sit on top of it.'},
-     {nm:'BA LLB — Law',exam:'CLAT',q:'BA LLB',why:'5-year law at National Law Universities; judiciary, litigation, corporate law.'},
-     {nm:'B.Sc Agriculture',exam:'ICAR AIEEA',q:'B.Sc Agriculture',why:'Agri officer, NABARD, food technology — rural India\'s core profession.'},
-     {nm:'B.Sc Physics / Chemistry / Maths',exam:'CUET / Merit',q:'B.Sc Physics',why:'The foundation degree — teaching, research, civil services, M.Sc routes.'},
-   ]},
-  {id:'new',ico:'🌱',ttl:'Newly introduced',
-   sub:'Courses created in the last few years for where industry and research are heading. Newer ecosystems, less crowded gates.',
-   eg:'Data Science · Cyber Security · Space Tech · UX Design',
-   note:'These didn\'t exist a decade ago. Syllabi are fresh and evolving, seats are fewer, and the first batches are still writing the playbook — suits students comfortable with less-charted territory.',
-   courses:[
-     {nm:'IIT Madras BS in Data Science (Online)',exam:'Qualifier entry',q:'IIT Madras BS Data Science',why:'A full IIT degree open to anyone who clears the qualifier — no JEE rank needed.'},
-     {nm:'B.Tech / BCA Cyber Security',exam:'CUET / Own',q:'Cyber Security',why:'RRU (MHA) programme — security skills every govt department now needs.'},
-     {nm:'B.Des — UX / Product Design',exam:'UCEED',q:'B.Des — IITs',why:'IIT design schools — the newest door into IITs that most PCM students never hear of.'},
-     {nm:'B.Tech Space Science / Avionics',exam:'JEE Advanced',q:'IIST',why:'IIST Thiruvananthapuram — ISRO\'s own institute; top graduates are absorbed by ISRO.'},
-     {nm:'IPM — 5-year Integrated MBA',exam:'IPMAT',q:'IPM — IIM',why:'IIM entry straight after Class 12 instead of after a degree + CAT.'},
-     {nm:'BS-MS — IISERs (research)',exam:'IISER IAT',q:'BS-MS Integrated',why:'A newer institutional route into pure science research, with scholarship support.'},
-   ]},
-  {id:'niche',ico:'💎',ttl:'Niche — worth exploring',
-   sub:'Small-intake courses few students apply to, leading to distinct professional identities.',
-   eg:'Actuarial · Merchant Navy · Audiology · Film',
-   note:'Few seats, but few applicants too. Each leads to a specific profession where you\'re one of the rare qualified people — the opposite of the crowded mainstream.',
-   courses:[
-     {nm:'B.Sc Actuarial Science',exam:'Merit / Own',q:'Actuarial',why:'Insurance & risk mathematics — a small, examinations-based profession.'},
-     {nm:'Merchant Navy — B.Tech / B.Sc Nautical',exam:'IMU CET',q:'IMU CET',why:'A seafaring career via the Indian Maritime University; unusual life, global work.'},
-     {nm:'BASLP — Audiology & Speech Therapy',exam:'Merit / CUET',q:'BASLP',why:'Restores hearing and speech; every district hospital and school system needs them.'},
-     {nm:'B.Stat / B.Math — ISI',exam:'ISI Admission Test',q:'B.Stat',why:'One of the world\'s most respected statistics degrees, with a tiny intake.'},
-     {nm:'Film & Television — FTII / SRFTI',exam:'JET',q:'FTII',why:'Government film schools — direction, cinematography, editing, sound.'},
-     {nm:'B.Sc Marine Biology / Ocean Sciences',exam:'CUET / Merit',q:'Marine Biology',why:'Oceans, coasts and fisheries research — field science, not desk science.'},
-     {nm:'B.Sc Sericulture',exam:'Merit',q:'Sericulture',why:'Silk science — a full profession almost nobody outside it has heard of.'},
-   ]},
-];
-
-const lanesGrid=document.getElementById('lanesGrid');
-const lanePanel=document.getElementById('lanePanel');
-LANES.forEach(L=>{
-  const b=document.createElement('button');
-  b.className='lane'; b.id='lane-'+L.id;
-  b.innerHTML=`<span class="l-ico">${L.ico}</span><span class="l-ttl">${L.ttl}</span>
-    <span class="l-sub">${L.sub}</span><span class="l-eg">${L.eg}</span>`;
-  b.addEventListener('click',()=>openLane(L.id));
-  lanesGrid.appendChild(b);
-});
-function openLane(id){
-  const L=LANES.find(l=>l.id===id);
-  const already=!lanePanel.hidden && lanePanel.dataset.lane===id;
-  document.querySelectorAll('.lane').forEach(el=>el.classList.toggle('on',el.id==='lane-'+id && !already));
-  if(already){ lanePanel.hidden=true; return; }
-  lanePanel.dataset.lane=id;
-  lanePanel.hidden=false;
-  lanePanel.innerHTML=`
-    <div class="lp-head"><h3>${L.ico} ${L.ttl}</h3></div>
-    <div class="lp-note">${L.note}</div>
-    <div class="lp-list">${L.courses.map(c=>`
-      <button class="lp-row" onclick="goCourse('${c.q.replace(/'/g,"\\'")}')">
-        <span class="lp-nm">${c.nm}</span><span class="lp-exam">${c.exam}</span>
-        <span class="lp-why">${c.why}</span>
-        <span class="lp-go">Exams, colleges & careers →</span>
-      </button>`).join('')}</div>
-    <div class="lp-all"><a href="explore.html#courses">See all 70+ courses in the explorer →</a></div>`;
-  lanePanel.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function goCourse(q){
-  sessionStorage.setItem('vz-course-search',q);
-  location.href='explore.html#courses';
-}
-
-function scrollToLanes(){
-  document.getElementById('lanesSec').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-/* ───────── PERSONA STRIP ───────── */
-function setPersona(p,btn){
-  document.querySelectorAll('.p-chip').forEach(b=>{
-    const on=b===btn;
-    b.classList.toggle('active',on);
-    b.setAttribute('aria-pressed',String(on));
-  });
-  document.getElementById('p-panel-parent').hidden=(p!=='parent');
-  document.getElementById('p-panel-teacher').hidden=(p!=='teacher');
-  if(p==='student') scrollToLanes();
-}
-
-/* ───────── HOMEPAGE: upcoming key dates (from data/announcements.js) ───────── */
-(function renderHomeAnnouncements(){
-  if(typeof ANNOUNCEMENTS==='undefined') return;
-  const el=document.getElementById('annList'); if(!el) return;
-  const today=new Date(); const pad=n=>String(n).padStart(2,'0');
-  const todayISO=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());   // local date, not UTC
-  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const fmt=d=>{const p=d.split('-');return parseInt(p[2],10)+' '+M[parseInt(p[1],10)-1]+' '+p[0];};
-  const tag=a=>a.level==='State'
-      ? `<span class="ann-level-badge ann-level-state">📍 ${a.state||'State'}</span>`
-      : a.level==='National' ? `<span class="ann-level-badge ann-level-national">🇮🇳 National</span>` : '';
-  const endOf=a=>a.endDate||a.date;
-
-  /* Section 1 — Open & upcoming (first 6, "Show all" reveals the rest) */
-  const up=ANNOUNCEMENTS.filter(a=>endOf(a)>=todayISO).sort((a,b)=>a.date<b.date?-1:1);
-  const openCard=a=>`
-    <div class="ann-card">
-      <div class="ann-ico">${a.icon||'📌'}</div>
-      <div class="ann-body">
-        <div class="ann-date">${fmt(a.date)}${a.endDate?' – '+fmt(a.endDate):''}${a.tentative?'<span class="ann-tent">Tentative</span>':''}${tag(a)}</div>
-        <div class="ann-ttl">${a.title}</div>
-        <div class="ann-desc">${a.desc||''}</div>
-      </div>
-    </div>`;
-  const LIMIT=6;
-  const hdr=document.getElementById('annOpenHdr');
-  if(hdr) hdr.innerHTML=`<span class="ann-sec-title">🟢 Open &amp; upcoming</span><span class="ann-sec-count">${up.length}</span><span class="ann-sec-sub">Apply or prepare — these are still ahead of you</span>`;
-  if(!up.length){ el.innerHTML='<p style="color:var(--text3)">No upcoming dates right now — check back soon.</p>'; }
-  else{
-    const draw=all=>{ el.innerHTML=(all?up:up.slice(0,LIMIT)).map(openCard).join(''); };
-    draw(false);
-    const more=document.getElementById('annMore'), btn=document.getElementById('annMoreBtn');
-    if(more && btn && up.length>LIMIT){
-      let all=false; more.style.display=''; btn.textContent='Show all '+up.length+' open dates ▾';
-      btn.onclick=()=>{ all=!all; draw(all); btn.textContent=all?'Show fewer ▴':'Show all '+up.length+' open dates ▾'; };
-    }
-  }
-
-  /* Section 2 — Already closed (recently passed items kept in data for 30 days) */
-  const closed=ANNOUNCEMENTS.filter(a=>endOf(a)<todayISO).sort((a,b)=>endOf(a)<endOf(b)?1:-1);
-  const cHdr=document.getElementById('annClosedHdr'), cEl=document.getElementById('annClosedList');
-  if(cHdr && cEl && closed.length){
-    cHdr.style.display=''; cEl.style.display='';
-    cHdr.innerHTML=`<span class="ann-sec-title">🔴 Already closed</span><span class="ann-sec-count">${closed.length}</span><span class="ann-sec-sub">Deadlines and exams that have passed — don't plan around these</span>`;
-    cEl.innerHTML=closed.map(a=>`
-    <div class="ann-card ann-card-closed">
-      <div class="ann-ico">${a.icon||'📌'}</div>
-      <div class="ann-body">
-        <div class="ann-date">Closed ${fmt(endOf(a))}<span class="ann-closed-tag">${(a.category==='application'||a.category==='admission')?'Closed':'Completed'}</span>${tag(a)}</div>
-        <div class="ann-ttl">${a.title}</div>
-        <div class="ann-desc">${a.desc||''}</div>
-      </div>
-    </div>`).join('');
-  }
-})();
-
-/* ───────── NAV DRAWER (hamburger menu for secondary sections) ───────── */
-function toggleNavDrawer(){
-  const drawer=document.getElementById('nav-drawer');
-  const open=!drawer.classList.contains('open');
-  drawer.classList.toggle('open',open);
-  document.getElementById('nav-drawer-overlay').classList.toggle('open',open);
-  drawer.setAttribute('aria-hidden',String(!open));
-  document.getElementById('nav-drawer-btn').setAttribute('aria-expanded',String(open));
-  document.getElementById('nav-drawer-btn').classList.toggle('active',open);
-}
-function closeNavDrawer(){
-  document.getElementById('nav-drawer').classList.remove('open');
-  document.getElementById('nav-drawer-overlay').classList.remove('open');
-  document.getElementById('nav-drawer').setAttribute('aria-hidden','true');
-  document.getElementById('nav-drawer-btn').setAttribute('aria-expanded','false');
-  document.getElementById('nav-drawer-btn').classList.remove('active');
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNavDrawer()});
-</script>
+<script src="js/announcements.js?v=3"></script>
 
 <!-- Firebase Auth + Firestore (compat SDK — exposes global `firebase`) -->
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js?v=1"></script>
-<script src="js/auth.js?v=1"></script>
+<script src="js/auth.js?v=2"></script>
 </body>
 </html>

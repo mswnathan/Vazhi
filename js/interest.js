@@ -1,158 +1,79 @@
-// Vazhi — Find by Interest Tab (Tab 2)
-// Step 1 → Step 2 → Step 3 flow logic
+// Vazhi — Subject finder (#finder)
+// Step 1 subjects → step 2 interests → step 3 courses. Each step has its own
+// address, so Back steps back:  #finder   #finder=PCB   #finder=PCB:clinical,ayush
+// The steps are in data/interest.js (SUBJECT_GROUPS, INTEREST_AREAS).
 
-// ── Subject Picker (IGCSE / IB / any board) ────────────────────────────────
+const finderHref = (subj, areas) => '#finder' + (subj ? '=' + encodeURIComponent(subj) + (areas && areas.length ? ':' + areas.join(',') : '') : '');
+const finderAreas = subj => INTEREST_AREAS[subj === 'Commerce+Maths' ? 'Commerce' : subj] || INTEREST_AREAS.Any;
+const finderName = subj => (SUBJECT_GROUPS.find(g => g.id === subj) || {}).name || subj;
 
-let pickerSelected = new Set();
-let pickerOpen = false;
+let finderLast = '';   // subjects the ticked interests belong to
 
-function toggleSubjPicker(){
-  pickerOpen = !pickerOpen;
-  const panel = document.getElementById('subj-picker');
-  const btn   = document.getElementById('subj-picker-btn');
-  const orRow = document.getElementById('subj-or-row');
-  panel.classList.toggle('hidden', !pickerOpen);
-  orRow.classList.toggle('hidden', pickerOpen);
-  btn.textContent = pickerOpen
-    ? '← Back to stream selection'
-    : 'Studying IGCSE / IB or not sure which combination? Select your actual subjects →';
-  if(pickerOpen){
-    pickerSelected.clear();
-    document.getElementById('subj-derived').classList.add('hidden');
-    buildSubjectPickerUI();
-  }
+function renderFinder(value) {
+  const [subj, list] = String(value || '').split(':');
+  const known = SUBJECT_GROUPS.some(g => g.id === subj);
+  ifSubj = known ? subj : null;
+  if (list) { ifAreas.clear(); list.split(',').forEach(a => ifAreas.add(a)); finderLast = subj; }
+  const el = document.getElementById('find-panel-interest');
+  el.innerHTML = !known ? finderStep1() : list ? finderStep3(subj) : finderStep2(subj);
+  if (known && !list) document.getElementById('if-areas').addEventListener('submit', finderSubmit);
 }
 
-function buildSubjectPickerUI(){
-  const categories = [...new Set(INDIVIDUAL_SUBJECTS.map(s => s.category))];
-  document.getElementById('subj-chip-grid').innerHTML = categories.map(cat => `
-    <div class="subj-cat-group">
-      <div class="subj-cat-label">${cat}</div>
-      <div class="subj-chips">${
-        INDIVIDUAL_SUBJECTS.filter(s => s.category === cat).map(s =>
-          `<button class="subj-chip${pickerSelected.has(s.id)?' selected':''}" id="chip-${s.id}" onclick="toggleSubjectChip('${s.id}')">${s.name}</button>`
-        ).join('')
-      }</div>
-    </div>`).join('');
+function finderStep1() {
+  const groups = [...new Set(INDIVIDUAL_SUBJECTS.map(s => s.category))];
+  return `<p class="kv-step">Step 1 of 3</p>
+    <h1>What are your Class 12 subjects?</h1>
+    <div class="kv-choices kv-choices-2">${SUBJECT_GROUPS.map(g =>
+      `<a href="${finderHref(g.id)}"><span><strong>${pgEsc(g.name)}</strong><small>${pgEsc(g.sub)}</small></span><b aria-hidden="true">→</b></a>`).join('')}</div>
+    <details class="kv-open kv-sec"><summary>Studying IGCSE, IB or another board? Tick your subjects</summary><div>
+      ${groups.map(cat => `<fieldset class="kv-checks"><legend>${pgEsc(cat)}</legend>${INDIVIDUAL_SUBJECTS.filter(s => s.category === cat).map(s =>
+        `<label><input type="checkbox" value="${s.id}" onchange="finderPicked()"><span>${pgEsc(s.name)}</span></label>`).join('')}</fieldset>`).join('')}
+      <p id="if-derived" aria-live="polite"></p>
+    </div></details>`;
+}
+// Ticked subjects → the matching combination (deriveComboFromSubjects in data/interest.js)
+function finderPicked() {
+  const ids = [...document.querySelectorAll('#find-panel-interest .kv-checks input:checked')].map(i => i.value);
+  const combo = deriveComboFromSubjects(ids);
+  document.getElementById('if-derived').innerHTML = combo
+    ? `Your subjects match ${pgEsc(finderName(combo))}. <a class="kv-btn kv-btn-main" href="${finderHref(combo)}">Continue</a>` : '';
 }
 
-function toggleSubjectChip(id){
-  if(pickerSelected.has(id)) pickerSelected.delete(id);
-  else pickerSelected.add(id);
-  const btn = document.getElementById('chip-' + id);
-  if(btn) btn.classList.toggle('selected', pickerSelected.has(id));
-  updateDerivedCombo();
+function finderStep2(subj) {
+  const keep = finderLast === subj;     // back from step 3: keep what was ticked
+  return `<p class="kv-step">Step 2 of 3</p>
+    <h1>What interests you?</h1>
+    <p class="kv-lead">Your subjects: ${pgEsc(finderName(subj))}. <a href="#finder">Change</a></p>
+    <form id="if-areas"><fieldset class="kv-checks"><legend>Choose one or more</legend>${finderAreas(subj).map(a =>
+      `<label><input type="checkbox" name="area" value="${a.id}"${keep && ifAreas.has(a.id) ? ' checked' : ''}><span><strong>${pgEsc(a.name)}</strong><small>${pgEsc(a.desc)}</small></span></label>`).join('')}
+    </fieldset>
+    <p class="kv-note" id="if-need" aria-live="polite"></p>
+    <button class="kv-btn kv-btn-main" type="submit">Show courses</button></form>`;
+}
+function finderSubmit(e) {
+  e.preventDefault();
+  const areas = [...e.target.querySelectorAll('input:checked')].map(i => i.value);
+  if (!areas.length) { document.getElementById('if-need').textContent = 'Choose at least one.'; return; }
+  location.hash = finderHref(ifSubj, areas).slice(1);
 }
 
-function updateDerivedCombo(){
-  const combo = deriveComboFromSubjects([...pickerSelected]);
-  const wrap  = document.getElementById('subj-derived');
-  const label = document.getElementById('subj-derived-label');
-  if(combo){
-    const g = SUBJECT_GROUPS.find(s => s.id === combo);
-    label.textContent = `Your subjects match: ${g ? g.ico + ' ' + g.name : combo}`;
-    wrap.classList.remove('hidden');
-  } else {
-    wrap.classList.add('hidden');
-  }
+function finderStep3(subj) {
+  const chosen = finderAreas(subj).filter(a => ifAreas.has(a.id));
+  return `<p class="kv-step">Step 3 of 3</p>
+    <h1>Courses for you</h1>
+    <p class="kv-lead">${pgEsc(finderName(subj))}: ${pgEsc(chosen.length > 3 ? chosen.length + ' interests' : chosen.map(a => a.name).join(', '))}.
+      <a href="${finderHref(subj)}">Change interests</a> or <a href="#finder">start again</a>.</p>
+    ${chosen.map(a => `<section class="kv-sec"><h2>${pgEsc(a.name)}</h2><p>${pgEsc(a.insight)}</p>${
+      a.courses.length ? `<ul class="kv-rows kv-rows-2">${a.courses.map(finderRow).join('')}</ul>`
+        : `<p>${pgLink('Browse every course', 'courses')} to see the whole range.</p>`}</section>`).join('')}`;
+}
+// Finder courses name the institute ("B.Tech — IITs"); a course page exists for some.
+function finderRow(c) {
+  const page = courseBySlug(courseSlug(c));
+  const text = `<span><strong>${pgEsc(c.name)}</strong><small>${pgEsc(c.institutes)}</small><small class="kv-tag">${pgEsc(c.noExam ? 'No entrance exam' : 'Exam: ' + c.exam)}</small></span>`;
+  return `<li>${page ? `<a href="#course/${courseSlug(c)}">${text}<b aria-hidden="true">→</b></a>` : `<div>${text}</div>`}</li>`;
 }
 
-function confirmSubjDerived(){
-  const combo = deriveComboFromSubjects([...pickerSelected]);
-  if(!combo) return;
-  pickerOpen = false;
-  document.getElementById('subj-picker').classList.add('hidden');
-  document.getElementById('subj-or-row').classList.remove('hidden');
-  document.getElementById('subj-picker-btn').textContent =
-    'Studying IGCSE / IB or not sure which combination? Select your actual subjects →';
-  pickerSelected.clear();
-  selectSubj(combo);
-}
-
-// ── Subject Stream Cards ───────────────────────────────────────────────────
-
-function buildSubjectCards(){
-  const g=document.getElementById('scard-grid');
-  g.innerHTML=SUBJECT_GROUPS.map(s=>`
-    <div class="scard${ifSubj===s.id?' sel':''}" data-id="${s.id}" onclick="selectSubj('${s.id}')">
-      <div class="sc-ico">${s.ico}</div>
-      <div class="sc-name">${s.name}</div>
-      <div class="sc-sub">${s.sub}</div>
-    </div>`).join('');
-}
-function selectSubj(id){
-  ifSubj=id==='Commerce+Maths'?'Commerce':id; ifAreas.clear();
-  document.querySelectorAll('.scard').forEach(c=>c.classList.toggle('sel',c.dataset.id===id));
-  goIF2();
-}
-function goIF1(){
-  ifSubj=null; ifAreas.clear();
-  document.querySelectorAll('.scard').forEach(c=>c.classList.remove('sel'));
-  ['if1','if2','if3'].forEach(s=>document.getElementById(s).classList.remove('on'));
-  document.getElementById('if1').classList.add('on');
-}
-function goIF2(){
-  if(!ifSubj) return;
-  ['if1','if2','if3'].forEach(s=>document.getElementById(s).classList.remove('on'));
-  document.getElementById('if2').classList.add('on');
-  document.getElementById('if2-subj-label').textContent=ifSubj;
-  buildIACards();
-}
-function goIF2Fresh(){
-  ifAreas.clear();
-  goIF2();
-}
-function buildIACards(){
-  const areas=INTEREST_AREAS[ifSubj]||INTEREST_AREAS['Any'];
-  const g=document.getElementById('ia-grid');
-  g.innerHTML=areas.map(a=>`
-    <div class="iacard${ifAreas.has(a.id)?' sel':''}" data-id="${a.id}" onclick="toggleArea('${a.id}')">
-      <div class="ia-ico">${a.ico}</div>
-      <div class="ia-name">${a.name}</div>
-      <div class="ia-desc">${a.desc}</div>
-    </div>`).join('');
-  updateIAInfo();
-}
-function toggleArea(id){
-  if(ifAreas.has(id)) ifAreas.delete(id); else ifAreas.add(id);
-  document.querySelectorAll('.iacard').forEach(c=>c.classList.toggle('sel',ifAreas.has(c.dataset.id)));
-  updateIAInfo();
-}
-function updateIAInfo(){
-  document.getElementById('ia-info').textContent=ifAreas.size===0?'Select at least one area':`${ifAreas.size} area${ifAreas.size>1?'s':''} selected`;
-}
-function showIFResults(){
-  if(!ifAreas.size){document.getElementById('ia-info').textContent='Please select at least one area';return;}
-  ['if1','if2','if3'].forEach(s=>document.getElementById(s).classList.remove('on'));
-  document.getElementById('if3').classList.add('on');
-
-  const areas=INTEREST_AREAS[ifSubj]||INTEREST_AREAS['Any'];
-  const selAreas=areas.filter(a=>ifAreas.has(a.id));
-
-  // tags
-  document.getElementById('ir-tags').innerHTML=
-    selAreas.map(a=>`<span class="ir-tag">${a.ico} ${a.name}</span>`).join('');
-
-  // results
-  const out=document.getElementById('ir-out');
-  out.innerHTML=selAreas.map(area=>{
-    // Special handling for "not sure yet" — show guidance + CTA instead of a fake course card
-    if(area.id==='any-purpose'){
-      return `<div class="ir-section">
-        <div class="ir-sec-hdr">${area.ico} ${area.name}</div>
-        <div class="insight-box">${area.insight}</div>
-        <div class="ir-explore-cta">
-          <p>Go back and select the fields that catch your eye — each one will show you real courses and career options. Or if you'd like to browse everything at once:</p>
-          <button class="ir-explore-btn" onclick="switchTab('courses');setCoursesMode('explore')">Browse All Courses →</button>
-        </div>
-      </div>`;
-    }
-    const courses=area.courses;
-    if(!courses.length) return '';
-    return `<div class="ir-section">
-      <div class="ir-sec-hdr">${area.ico} ${area.name}</div>
-      <div class="insight-box">${area.insight}</div>
-      <div class="cards">${courses.map(c=>courseCard(c,'')).join('')}</div>
-    </div>`;
-  }).join('');
-}
+// Old names, still called by app.js and earlier links
+function selectSubj(id) { location.hash = finderHref(id).slice(1); }
+function goIF1() { location.hash = 'finder'; }

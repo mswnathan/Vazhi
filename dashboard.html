@@ -3,46 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Dashboard — Vazhi வழி</title>
+<title>My shortlist — Kalvi Vazhi</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="theme-color" content="#1A1F4D">
+<meta name="theme-color" content="#0A306F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css">
-<link rel="stylesheet" href="css/auth.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Tiro+Tamil&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css?v=2">
+<link rel="stylesheet" href="css/auth.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body>
-
-<header class="dash-header">
-  <div class="dash-header-inner">
-    <a class="dash-logo" href="index.html">
-      <img src="images/logo/kalvi-vazhi-symbol-reversed.svg" alt="Kalvi Vazhi" class="site-logo-img" width="56" height="40" style="height:40px;width:auto;display:block;flex-shrink:0">
-    </a>
-    <a class="dash-home-link" href="index.html">← Home</a>
-    <button id="nav-drawer-btn" class="hamburger-btn" onclick="toggleNavDrawer()" aria-label="More sections" aria-haspopup="true" aria-expanded="false"><span class="hamburger-icon">☰</span><span class="hamburger-label">Menu</span></button>
-  </div>
-</header>
-
-<div id="nav-drawer-overlay" class="nav-drawer-overlay" onclick="closeNavDrawer()"></div>
-<aside id="nav-drawer" class="nav-drawer" aria-hidden="true">
-  <div class="nav-drawer-head">
-    <span class="nav-drawer-title">Menu</span>
-    <button class="nav-drawer-close" onclick="closeNavDrawer()" aria-label="Close menu">✕</button>
-  </div>
-  <a class="nav-drawer-item" href="explore.html#find">🔍 Search a Career</a>
-  <a class="nav-drawer-item" href="explore.html#courses">📚 What Next?</a>
-  <a class="nav-drawer-item" href="explore.html#after-ug">🎓 After UG</a>
-  <div class="nav-drawer-sep" role="separator"></div>
-  <a class="nav-drawer-item" href="explore.html#psychometric">🧠 Know Yourself</a>
-  <a class="nav-drawer-item" href="explore.html#scholarships">💰 Scholarships</a>
-  <a class="nav-drawer-item" href="explore.html#internships">🌐 Internships</a>
-  <a class="nav-drawer-item" href="explore.html#market">📈 Salaries &amp; Trends</a>
-  <a class="nav-drawer-item" href="exam-reference.html">📊 Exam Landscape</a>
-  <div class="nav-drawer-sep" role="separator"></div>
-  <a class="nav-drawer-item active" href="dashboard.html">📋 My Dashboard</a>
-  <a class="nav-drawer-item" href="about.html">ℹ️ About Vazhi</a>
-</aside>
+<script src="js/shell.js?v=3"></script>
+<script src="js/search.js?v=3" defer></script>
 
 <main>
   <div id="dash-root"></div>
@@ -53,28 +26,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js?v=1"></script>
-<script src="js/auth.js?v=1"></script>
-<script src="js/dashboard.js?v=1"></script>
-<script>
-/* Nav drawer (hamburger) — self-contained; links deep into explore.html */
-function toggleNavDrawer(){
-  const d=document.getElementById('nav-drawer');
-  const open=!d.classList.contains('open');
-  d.classList.toggle('open',open);
-  document.getElementById('nav-drawer-overlay').classList.toggle('open',open);
-  d.setAttribute('aria-hidden',String(!open));
-  const b=document.getElementById('nav-drawer-btn');
-  b.setAttribute('aria-expanded',String(open)); b.classList.toggle('active',open);
-}
-function closeNavDrawer(){
-  document.getElementById('nav-drawer').classList.remove('open');
-  document.getElementById('nav-drawer-overlay').classList.remove('open');
-  document.getElementById('nav-drawer').setAttribute('aria-hidden','true');
-  const b=document.getElementById('nav-drawer-btn');
-  b.setAttribute('aria-expanded','false'); b.classList.remove('active');
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNavDrawer()});
-</script>
+<script src="js/auth.js?v=2"></script>
+<script src="js/dashboard.js?v=2"></script>
 
 </body>
 </html>

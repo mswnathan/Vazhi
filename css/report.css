@@ -1,14 +1,14 @@
 /* Vazhi — Career Report Page Styles
    Standalone printable report: report.html
-   Author: Vazhi வழி
+   Author: Kalvi Vazhi
 */
 
 /* ── Reset & Base ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --brand:      #0F3098;
-  --brand-light:#EBF0FF;
+  --brand:      #0A306F;
+  --brand-light:#EDF1F7;
   --text1:      #111827;
   --text2:      #374151;
   --text3:      #6B7280;
@@ -20,7 +20,7 @@
   --amber:      #d97706;
   --red:        #dc2626;
   --radius:     10px;
-  --font:       'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font:       'Hind Madurai', system-ui, -apple-system, sans-serif;
 }
 
 body {

@@ -1,36 +1,26 @@
 /* Vazhi — Auth UI styles */
 
 .vz-auth-btn {
-  position: fixed;
-  top: 14px;
-  right: 18px;
-  z-index: 1000;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border: 1px solid rgba(255,255,255,.6);
-  background: rgba(0,0,0,.35);
-  color: #fff;
-  font: 600 14px 'Plus Jakarta Sans', sans-serif;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--navy, #0A306F);
+  background: #fff;
+  color: var(--navy, #0A306F);
+  font: 600 17px 'Hind Madurai', sans-serif;
+  border-radius: 4px;
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: background .15s;
-  flex-shrink: 0;
-  white-space: nowrap;
 }
-.vz-auth-btn:hover { background: rgba(255,255,255,.22); }
-.vz-auth-btn.signed-in { background: rgba(255,255,255,.92); color: #1a1a1a; border-color: transparent; }
+.vz-auth-btn:hover { background: var(--tint, #EDF1F7); }
 .vz-auth-avatar {
   width: 24px; height: 24px; border-radius: 50%;
-  background: linear-gradient(135deg,#6c5ce7,#0984e3);
+  background: #0A306F;
   color: #fff; display: inline-flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 700;
 }
 .vz-auth-label { display: inline-block; vertical-align: middle; white-space: nowrap; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
-.vz-auth-icon { font-size: 16px; line-height: 1; }
 
 /* User menu */
 .vz-user-menu {
@@ -43,7 +33,7 @@
   box-shadow: 0 10px 40px rgba(0,0,0,.15);
   padding: 14px;
   z-index: 9999;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Hind Madurai', sans-serif;
 }
 .vz-user-menu.open { display: block; }
 .vz-user-menu-name { font-weight: 700; font-size: 14px; color: #111; }
@@ -56,10 +46,10 @@
   background: #f5f5f7;
   border-radius: 8px;
   text-decoration: none;
-  font: 600 13px 'Plus Jakarta Sans', sans-serif;
+  font: 600 13px 'Hind Madurai', sans-serif;
   color: #1a1a1a;
 }
-.vz-user-menu-link:hover { background: #eceaff; }
+.vz-user-menu-link:hover { background: #EDF1F7; }
 .vz-user-menu button {
   width: 100%;
   padding: 8px 10px;
@@ -67,7 +57,7 @@
   border: 0;
   border-radius: 8px;
   cursor: pointer;
-  font: 600 13px 'Plus Jakarta Sans', sans-serif;
+  font: 600 13px 'Hind Madurai', sans-serif;
   color: #c0392b;
 }
 .vz-user-menu button:hover { background: #fbeaea; }
@@ -81,7 +71,7 @@
   justify-content: center;
   z-index: 10000;
   padding: 20px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Hind Madurai', sans-serif;
 }
 .vz-auth-modal.open { display: flex; }
 .vz-auth-box {
@@ -100,13 +90,13 @@
   background: transparent; border: 0; font-size: 18px;
   color: #999; cursor: pointer;
 }
-.vz-auth-title { font: 700 22px 'Fraunces', serif; color: #111; }
+.vz-auth-title { font: 700 22px 'Tiro Tamil', serif; color: #111; }
 .vz-auth-sub { color: #555; font-size: 13px; margin: 6px 0 18px; line-height: 1.5; }
 .vz-auth-tabs { display: flex; gap: 6px; background: #f3f4f6; border-radius: 10px; padding: 4px; margin-bottom: 18px; }
 .vz-auth-tab {
   flex: 1; padding: 8px; border: 0; background: transparent;
   border-radius: 7px; cursor: pointer;
-  font: 600 13px 'Plus Jakarta Sans', sans-serif; color: #555;
+  font: 600 13px 'Hind Madurai', sans-serif; color: #555;
 }
 .vz-auth-tab.active { background: #fff; color: #111; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 .vz-auth-google {
@@ -114,7 +104,7 @@
   border: 1px solid #ddd; border-radius: 10px;
   background: #fff; cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  font: 600 14px 'Plus Jakarta Sans', sans-serif;
+  font: 600 14px 'Hind Madurai', sans-serif;
   color: #222;
 }
 .vz-auth-google:hover { background: #fafafa; }
@@ -122,7 +112,7 @@
   width: 20px; height: 20px; border-radius: 50%;
   background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
   color: #fff; display: inline-flex; align-items: center; justify-content: center;
-  font: 700 12px 'Plus Jakarta Sans', sans-serif;
+  font: 700 12px 'Hind Madurai', sans-serif;
 }
 .vz-auth-or {
   text-align: center; color: #999; font-size: 12px;
@@ -138,20 +128,20 @@
   padding: 11px 13px;
   border: 1px solid #d1d5db;
   border-radius: 10px;
-  font: 400 14px 'Plus Jakarta Sans', sans-serif;
+  font: 400 14px 'Hind Madurai', sans-serif;
   outline: none;
 }
 .vz-auth-modal input:focus { border-color: #6c5ce7; box-shadow: 0 0 0 3px rgba(108,92,231,.15); }
 .vz-auth-primary {
   padding: 11px;
-  background: linear-gradient(135deg,#6c5ce7,#0984e3);
+  background: #0A306F;
   color: #fff; border: 0; border-radius: 10px; cursor: pointer;
-  font: 700 14px 'Plus Jakarta Sans', sans-serif; margin-top: 4px;
+  font: 700 14px 'Hind Madurai', sans-serif; margin-top: 4px;
 }
 .vz-auth-primary:hover { filter: brightness(1.05); }
 .vz-auth-link {
   background: transparent; border: 0; color: #6c5ce7; cursor: pointer;
-  font: 500 12px 'Plus Jakarta Sans', sans-serif; align-self: center;
+  font: 500 12px 'Hind Madurai', sans-serif; align-self: center;
 }
 .vz-auth-fine { color: #777; font-size: 12px; line-height: 1.5; }
 .vz-auth-err {
@@ -169,13 +159,13 @@
   background: #fff;
   color: #6b7280;
   cursor: pointer;
-  font: 600 13px 'Plus Jakarta Sans', sans-serif;
+  font: 600 13px 'Hind Madurai', sans-serif;
   white-space: nowrap;
   transition: all .15s;
 }
 .vz-shortlist-btn:hover { border-color: #ef4444; color: #ef4444; }
 .vz-shortlist-btn.active {
-  background: linear-gradient(135deg,#ef4444,#dc2626);
+  background: #0A306F;
   color: #fff;
   border-color: #dc2626;
 }
@@ -188,14 +178,14 @@
   border-radius: 999px;
   padding: 4px 10px;
   cursor: pointer;
-  font: 600 12px 'Plus Jakarta Sans', sans-serif;
+  font: 600 12px 'Hind Madurai', sans-serif;
   color: #6b7280;
   display: inline-flex; align-items: center; gap: 4px;
   flex-shrink: 0; white-space: nowrap;
   transition: all .15s;
 }
-.vz-save-btn:hover { border-color: #ef4444; color: #ef4444; }
-.vz-save-btn.saved { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+.vz-save-btn:hover { border-color: #0A306F; color: #0A306F; }
+.vz-save-btn.saved { background: #FCA429; border-color: #FCA429; color: #1C2430; }
 
 @media (max-width: 600px) {
   .vz-auth-label { display: none; }

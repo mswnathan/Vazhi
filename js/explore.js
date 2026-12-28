@@ -1,50 +1,60 @@
 // Vazhi — Explore Courses Tab (Tab 1)
 // Renders course cards with filter logic
 
-// ── RENDER ──
+// ── EXPLORE PAGE ── the short starting page: four sections, subjects, fields.
+function renderHub(){
+  const tens=n=>Math.floor(n/10)*10;
+  const ug=new Set(allColleges().map(collegeId)).size;
+  const exams=EXAM_GROUPS.reduce((n,g)=>n+g.exams.length,0);
+  const courses=STREAMS.reduce((n,s)=>n+s.courses.length,0);
+  const start=[
+    ['careers','Careers',`${CAREER_MAP.length} careers, each with its path from Class 12`],
+    ['courses','Courses',`${courses} undergraduate courses`],
+    ['colleges','Colleges',`More than ${tens(ug)} undergraduate and ${tens(PG_COLLEGES.length)} postgraduate colleges, all government, aided or merit-based`],
+    ['exams','Exams',`${exams} entrance exams and what each one needs`],
+  ];
+  const also=[['scholarships','Scholarships'],['internships','Internships'],['know-yourself','Know Yourself'],['after-ug','After your degree']];
+  const links=list=>`<nav class="kv-fields">${list.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}</nav>`;
+  document.getElementById('tab-explore').innerHTML=`<div class="kv-page">
+    <h1>What would you like to explore?</h1>
+    <div class="kv-choices kv-choices-2">${start.map(([h,t,sub])=>
+      `<a href="#${h}"><span><strong>${t}</strong><small>${sub}</small></span><b aria-hidden="true">→</b></a>`).join('')}</div>
+    <section class="kv-sec"><h2>Start with your subjects</h2>${links(SUBJECT_GROUPS.filter(g=>g.id!=='Any').map(g=>['finder='+g.id,g.name]))}</section>
+    <section class="kv-sec"><h2>Fields of study</h2>${links(STREAMS.map(s=>['courses='+s.id,s.label]))}</section>
+    <section class="kv-sec"><h2>Also useful</h2>${links(also)}</section>
+  </div>`;
+}
+
+// ── COURSE LIST ── one ruled row per course: name, what it leads to, how you get in.
+// A Class 12 combination opens every course that accepts it; PCMB also opens
+// PCM and PCB courses (CG_SUBJ_COVERS in js/career-guide.js).
+function courseOpenTo(c,subj){
+  const list=c.subjects||[];
+  return !subj||list.includes('Any')||[subj,...(CG_SUBJ_COVERS[subj]||[])].some(s=>list.includes(s));
+}
+const courseLeadsTo=c=>String(c.careers||'').replace(/\([^)]*\)/g,'').split(',').map(j=>j.trim()).filter(Boolean).slice(0,3).join(', ');
+function courseRow(c){
+  const has=courseBySlug(courseSlug(c));
+  const how=c.noExam?'No entrance exam':'Exam: '+c.exam;
+  const text=`<span><strong>${pgEsc(c.name)}</strong><small>${pgEsc(courseLeadsTo(c))}</small><small class="kv-tag">${pgEsc(how)}</small></span>`;
+  return `<li>${has?`<a href="#course/${courseSlug(c)}">${text}<b aria-hidden="true">→</b></a>`:`<div>${text}</div>`}</li>`;
+}
 function renderExplore(){
-  const subj=filters.subj, stream=filters.stream, searchTerms=filters.search.toLowerCase().split(/[,]+/).map(t=>t.trim()).filter(Boolean), noExam=filters.noExam;
-  let total=0, highDemand=0, national=0, trending=0;
-  let html='';
+  const {subj,stream,noExam,newer}=filters;
+  const terms=filters.search.toLowerCase().split(',').map(t=>t.trim()).filter(Boolean);
+  let total=0,html='';
   STREAMS.forEach(s=>{
-    if(stream&&s.id!==stream) return;
-    const courses=s.courses.filter(c=>{
-      const sm=!subj||c.subjects.includes(subj)||c.subjects.includes('Any');
-      const haystack=(c.name+c.exam+c.institutes+c.careers).toLowerCase();
-      const srch=!searchTerms.length||searchTerms.every(t=>haystack.includes(t));
-      const ne=!noExam||c.noExam===true;
-      return sm&&srch&&ne;
+    if(stream&&!stream.split('+').includes(s.id)) return;   // 'Arts+Science' covers both
+    const list=s.courses.filter(c=>{
+      const hay=(c.name+' '+c.exam+' '+c.institutes+' '+c.careers).toLowerCase();
+      return courseOpenTo(c,subj)&&(!noExam||c.noExam===true)&&(!newer||c.trending)&&terms.every(t=>hay.includes(t));
     });
-    if(!courses.length) return;
-    total+=courses.length;
-    courses.forEach(c=>{
-      if(c.market==='High') highDemand++;
-      if(c.examLvl==='National') national++;
-      if(c.trending) trending++;
-    });
-    const gc=view==='list'?'cards list':'cards';
-    html+=`<div class="stream-sec">
-      <div class="stream-hdr">
-        <div class="stream-ico" style="background:${s.bg};color:${s.color}">${s.ico}</div>
-        <div class="stream-title">${s.label}</div>
-        <div class="stream-n">${courses.length} pathway${courses.length>1?'s':''}</div>
-      </div>
-      <div class="${gc}">${courses.map(c=>courseCard(c,subj)).join('')}</div>
-    </div>`;
+    if(!list.length) return;
+    total+=list.length;
+    html+=`<section class="kv-sec"><h2>${pgEsc(s.label)}</h2><ul class="kv-rows kv-rows-2">${list.map(courseRow).join('')}</ul></section>`;
   });
-  if(!total) html=`<div class="no-res"><h3>No pathways found</h3><p>Try adjusting or resetting your filters.</p></div>`;
-  document.getElementById('explore-out').innerHTML=html;
-  const shown=total?`Showing <b>${total}</b> pathway${total>1?'s':''}`:'No results';
-  document.getElementById('res-count').innerHTML=shown;
-  const statsEl=document.getElementById('explore-stats');
-  if(statsEl){
-    statsEl.innerHTML=total?`<div class="col-stats-row">
-      <div class="col-stat"><div class="col-stat-n">${total}</div><div class="col-stat-l">Pathways</div></div>
-      <div class="col-stat"><div class="col-stat-n">${highDemand}</div><div class="col-stat-l">High demand</div></div>
-      <div class="col-stat"><div class="col-stat-n">${national}</div><div class="col-stat-l">National-exam pathways</div></div>
-      <div class="col-stat"><div class="col-stat-n">${trending}</div><div class="col-stat-l">Trending</div></div>
-    </div>`:'';
-  }
+  document.getElementById('explore-out').innerHTML=html||'<p class="kv-sec">No course matches all of these. Clear a filter to see more.</p>';
+  document.getElementById('res-count').textContent=total===1?'1 course':`${total} courses`;
 }
 
 // ── Exam link helpers (built lazily from EXAM_GROUPS) ──
@@ -90,44 +100,6 @@ function _counselLink(exam){
   return null;
 }
 
-function courseCard(c,activeSubj=''){
-  const bs=BS[c.bc]||BS.accent;
-  const els=c.examLvl;
-  const elStyle=examLvlStyle(els);
-  const mkt=c.market;
-  const mc=mktClass(mkt);
-  const pills=(c.subjects||[]).filter(s=>s!=='Any').slice(0,5).map(s=>`<span class="spill${activeSubj&&s===activeSubj?' match':''}">${s}</span>`).join('');
-  const tband=c.trending?`<div class="trending-stripe">Trending</div>`:'';
-  const matchedExam=_matchExam(c.exam);
-  const examRowLabel=matchedExam&&matchedExam.noTest?'Admission via':'Exam';
-  return `<div class="card${c.trending?' trending-card':''}">
-    ${tband}
-    <div class="card-top">
-      <div class="card-name">${c.name}</div>
-      <div class="cbadge" style="${badgeStyle(c.bc)}">${c.badge}</div>
-    </div>
-    <hr class="divider">
-    <div class="crow"><div class="clbl">${examRowLabel}</div><div class="cval">${c.exam} <span style="display:inline-block;margin-left:5px;font-size:9px;padding:2px 7px;border-radius:20px;font-weight:700;${elStyle}">${els}</span></div></div>
-    <div class="crow"><div class="clbl">Institutes</div><div class="cval">${c.institutes}</div></div>
-    <div class="crow"><div class="clbl">Careers</div><div class="cval"><strong>${c.careers}</strong></div></div>
-    ${(()=>{const m=matchedExam;
-      if(m&&m.noTest) return `<div class="crow"><div class="clbl">Portal</div><div class="cval"><a href="https://${m.website}" target="_blank" rel="noopener" class="card-exam-link">${m.name} counselling ↗</a></div></div>`;
-      const el=m?`<a href="https://${m.website}" target="_blank" rel="noopener" class="card-exam-link">${m.name} ↗</a>`:null;
-      const cl=_counselLink(c.exam);
-      return(el?`<div class="crow"><div class="clbl">Exam site</div><div class="cval">${el}</div></div>`:'')+(cl?`<div class="crow"><div class="clbl">Counselling</div><div class="cval"><a href="https://${cl.url}" target="_blank" rel="noopener" class="card-exam-link">${cl.label}</a></div></div>`:'');})()}
-    <div class="meta-row">
-      <span class="salary-tag">${typeof lpaToMonthly==='function'?lpaToMonthly(c.salary):c.salary}</span>
-      <span class="market-tag ${mc}">${mkt} demand</span>
-      ${c.trending&&c.trendReason?`<span style="font-size:10px;color:var(--text3);font-style:italic">${c.trendReason}</span>`:''}
-    </div>
-    <div class="subj-pills">${pills}</div>
-    ${c.branches&&c.branches.length?`<div class="branches-wrap">
-      <button class="branches-toggle" onclick="toggleBranches(this)">▸ Branches offered</button>
-      <div class="branches-list" style="display:none">${c.branches.map(b=>`<span class="branch-tag">${b}</span>`).join('')}</div>
-    </div>`:`<div class="single-degree-label">📋 Single unified degree — no branch selection at admission</div>`}
-  </div>`;
-}
-
 // ── POPULATE FILTERS ──
 const SUBJ_LABELS={
   'PCM':'PCM — Physics, Chemistry, Maths',
@@ -144,7 +116,7 @@ const SUBJ_ORDER=['PCM','PCM+CS','PCB','PCMB','Commerce+Maths','Commerce','Arts'
 function populateExploreFilters(){
   const subj=document.getElementById('f-subj');
   if(subj&&subj.options.length<=1){
-    SUBJ_ORDER.forEach(v=>{
+    SUBJ_ORDER.filter(v=>v!=='Any').forEach(v=>{
       const o=document.createElement('option');
       o.value=v; o.textContent=SUBJ_LABELS[v]||v; subj.appendChild(o);
     });
@@ -155,6 +127,8 @@ function populateExploreFilters(){
       const o=document.createElement('option');
       o.value=s.id; o.textContent=s.label; stream.appendChild(o);
     });
+    const both=document.createElement('option');
+    both.value='Arts+Science'; both.textContent='Arts and Science'; stream.appendChild(both);
   }
 }
 
@@ -164,52 +138,6 @@ function applyFilters(){
   filters.stream=document.getElementById('f-stream').value;
   filters.search=document.getElementById('f-search').value;
   filters.noExam=document.getElementById('f-noexam').checked;
-  updateChips();
+  filters.newer=document.getElementById('f-new').checked;
   renderExplore();
 }
-function updateChips(){
-  const lbl={'PCM':'Subjects: PCM','PCM+CS':'Subjects: PCM+CS','PCB':'Subjects: PCB','PCMB':'Subjects: PCMB','Commerce+Maths':'Subjects: Commerce+Maths','Commerce':'Subjects: Commerce','Arts':'Subjects: Arts','Any':'Subjects: Any'};
-  _chips=[];
-  if(filters.subj) _chips.push({l:lbl[filters.subj]||filters.subj,clr:()=>{document.getElementById('f-subj').value='';filters.subj='';applyFilters();}});
-  if(filters.stream) _chips.push({l:'Stream: '+filters.stream,clr:()=>{document.getElementById('f-stream').value='';filters.stream='';applyFilters();}});
-  if(filters.search) _chips.push({l:`Search: "${filters.search}"`,clr:()=>{document.getElementById('f-search').value='';filters.search='';applyFilters();}});
-  if(filters.noExam) _chips.push({l:'No entrance exam',clr:()=>{document.getElementById('f-noexam').checked=false;filters.noExam=false;applyFilters();}});
-  const chipHtml=_chips.map((c,i)=>`<div class="chip">${c.l}<button onclick="clrChip(${i})">×</button></div>`).join('');
-  document.getElementById('chips').innerHTML=chipHtml;
-  const stickyChips=document.getElementById('chips-sticky');
-  if(stickyChips) stickyChips.innerHTML=chipHtml||'<span class="sfb-empty">No filters applied — showing all pathways</span>';
-}
-function clrChip(i){_chips[i].clr();}
-function resetFilters(){
-  document.getElementById('f-subj').value='';
-  document.getElementById('f-stream').value='';
-  document.getElementById('f-search').value='';
-  document.getElementById('f-noexam').checked=false;
-  filters={subj:'',stream:'',search:'',noExam:false};
-  updateChips();
-  renderExplore();
-}
-function toggleBranches(btn){
-  const list=btn.nextElementSibling;
-  const open=list.style.display==='flex';
-  list.style.display=open?'none':'flex';
-  btn.textContent=(open?'▸':'▾')+' Branches offered';
-}
-function setView(v){
-  view=v;
-  document.getElementById('vg').classList.toggle('on',v==='grid');
-  document.getElementById('vl').classList.toggle('on',v==='list');
-  renderExplore();
-}
-
-// Course-search handoff from the homepage lanes (sessionStorage, set by index).
-// Runs on window load so it fires after routeFromHash has landed on #courses.
-window.addEventListener('load', () => {
-  const q = sessionStorage.getItem('vz-course-search');
-  if (!q) return;
-  sessionStorage.removeItem('vz-course-search');
-  const inp = document.getElementById('f-search');
-  if (!inp) return;
-  inp.value = q;
-  applyFilters();
-});

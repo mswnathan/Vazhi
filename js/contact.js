@@ -20,16 +20,15 @@
     const cls = (opts && opts.prefillClass) || '';
     return `
       <div class="vc-card">
-        <div class="vc-title">💬 Talk to Vazhi</div>
-        <div class="vc-title-ta">எங்களை தொடர்பு கொள்ளுங்கள்</div>
+        <div class="vc-title">Talk to Kalvi Vazhi</div>
         <div class="vc-sub">Have a question? Tell us a bit about yourself and we'll reply personally.</div>
         <form class="vc-form" onsubmit="return VazhiContact.submit(event)">
           <input type="hidden" name="source" value="${opts && opts.source || 'home-footer'}">
           <div class="vc-row">
-            <input type="text" name="name" placeholder="Your name / உங்கள் பெயர்" required>
+            <input type="text" name="name" placeholder="Your name" required>
             <input type="text" name="klass" placeholder="Class / Year (e.g. Class 12)" value="${cls}">
           </div>
-          <input type="text" name="district" placeholder="District / மாவட்டம்" required>
+          <input type="text" name="district" placeholder="District" required>
           <div class="vc-reach-label">How can we reach you? Give at least one ↓</div>
           <div class="vc-row">
             <input type="tel" name="phone" placeholder="Phone / WhatsApp">
@@ -37,7 +36,7 @@
           </div>
           <textarea name="question" placeholder="What would you like to ask?" rows="4" required></textarea>
           <div class="vc-actions">
-            <button type="submit" class="vc-submit">Send / அனுப்பு →</button>
+            <button type="submit" class="vc-submit">Send</button>
             <div class="vc-status" id="vc-status"></div>
           </div>
           <div class="vc-fine">We only use this to reply to you. Nothing is shared.</div>
@@ -89,7 +88,7 @@
           uid,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
         });
-        setStatus(form, '✓ Sent. We will reply soon. நன்றி!', 'ok');
+        setStatus(form, '✓ Sent. We will reply soon. Thank you.', 'ok');
         form.reset();
         if (submitBtn) submitBtn.disabled = false;
         return false;

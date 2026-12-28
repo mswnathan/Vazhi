@@ -19,6 +19,29 @@ const SPARK_W   = 80;
 const SPARK_H   = 24;
 const SPARK_PAD = 2;
 
+// The two predictors need 2.3 MB of cutoff data, so it is fetched the first time
+// the predictor opens (setCollegeMode in js/colleges.js), not on every visit.
+let _predictorData = null;
+function loadPredictorData() {
+  if (_predictorData) return _predictorData;
+  const panel = document.getElementById('col-panel-predictor');
+  panel.querySelectorAll('.kv-load-error').forEach(n => n.remove());
+  const buttons = [...panel.querySelectorAll('.cp-sys-panel button')];
+  const add = src => new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  });
+  buttons.forEach(b => { b.disabled = true; });
+  const note = document.createElement('p');
+  note.className = 'kv-note'; note.setAttribute('role', 'status'); note.textContent = 'Loading cutoff data…';
+  panel.prepend(note);
+  _predictorData = Promise.all(['josaa-meta', 'josaa', 'tnea-meta', 'tnea'].map(f => add(`data/${f}.js`)))
+    .then(() => { jInit(); tnInit(); note.remove(); buttons.forEach(b => { b.disabled = false; }); })
+    .catch(() => { note.textContent = 'The cutoff data could not be loaded. Check your connection and open this page again.'; note.className += ' kv-load-error'; _predictorData = null; });
+  return _predictorData;
+}
+
 function jInit() {
   // Populate state dropdowns for both modes
   const unique = typeof JOSAA_META !== 'undefined'
@@ -153,9 +176,9 @@ function jCard(item) {
   const latest = item.years[sorted[sorted.length - 1]];
   const trend  = jTrend(item.years);
   const trendHtml = {
-    harder: '<span class="j-trend j-trend-harder">↓ More competitive</span>',
-    easier: '<span class="j-trend j-trend-easier">↑ Easier to get</span>',
-    stable: '<span class="j-trend j-trend-stable">→ Stable</span>',
+    harder: '<span class="j-trend j-trend-harder">Getting harder</span>',
+    easier: '<span class="j-trend j-trend-easier">Getting easier</span>',
+    stable: '<span class="j-trend j-trend-stable">Steady</span>',
   }[trend];
   const yrsLabel = sorted.length > 1 ? `${sorted[0]}–${sorted[sorted.length - 1]}` : sorted[0];
   return `<div class="j-card">
@@ -165,7 +188,7 @@ function jCard(item) {
     </div>
     <div class="j-prog">${prog}</div>
     <div class="j-meta">
-      <span class="j-rank-range">OR ${latest.or.toLocaleString('en-IN')} – CR <b>${latest.cr.toLocaleString('en-IN')}</b> (${sorted[sorted.length-1]})</span>
+      <span class="j-rank-range">Closing rank <b>${latest.cr.toLocaleString('en-IN')}</b> in ${sorted[sorted.length-1]}. Opening rank ${latest.or.toLocaleString('en-IN')}</span>
       ${trendHtml}
     </div>
     <div class="j-spark-row">
@@ -188,7 +211,7 @@ function jBucket(label, emoji, cls, items) {
     .map(jCard).join('');
   return `<details class="j-bucket j-bucket-${cls}" open>
     <summary class="j-bucket-hdr">
-      <span>${emoji} ${label}</span>
+      <span>${label}</span>
       <span class="j-bucket-count">${items.length} options</span>
     </summary>
     <div class="j-card-grid">${cards}</div>
@@ -231,10 +254,10 @@ function jPredict() {
   }
 
   document.getElementById('j-results').innerHTML =
-    `<div class="j-summary">Rank <b>${rank.toLocaleString('en-IN')}</b> — ${total} options found</div>` +
-    jBucket('Safe', '✅', 'safe',  safe)  +
-    jBucket('Good Match', '🎯', 'good',  good)  +
-    jBucket('Reach', '🚀', 'reach', reach);
+    `<div class="j-summary">Rank <b>${rank.toLocaleString('en-IN')}</b>: ${total} options. Likely: your rank was inside the closing rank in past years. Possible: close to the usual closing rank. A stretch: outside it, but not far.</div>` +
+    jBucket('Likely', '', 'safe',  safe)  +
+    jBucket('Possible', '', 'good',  good)  +
+    jBucket('A stretch', '', 'reach', reach);
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -365,7 +388,7 @@ function jRangeProgBlock(pIdx, rows, rankFrom, rankTo) {
   return `<div class="j-range-prog">
     <div class="j-range-prog-name">${prog}</div>
     <table class="j-range-table">
-      <thead><tr><th>Category</th><th>Quota</th><th>Opening</th><th>Closing</th><th>Yr</th></tr></thead>
+      <thead><tr><th>Category</th><th>Quota</th><th>Opening rank</th><th>Closing rank</th><th>Year</th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
   </div>`;

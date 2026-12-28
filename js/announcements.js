@@ -1,155 +1,101 @@
-// Vazhi — Announcements Section (Home Tab)
-// Renders exam dates, results, counselling and application deadlines
+// Vazhi — Exam dates
+// Renders data/announcements.js as the full dates page (#dates on explore.html)
+// and as the short "Next dates for Class 12" list on the homepage.
 
-// ── Group 4: date status thresholds ─────────────────────────────────
-const ANN_SOON_DAYS = 7;   // ≤ this many days away → 'soon' (urgent highlight)
-const ANN_NEAR_DAYS = 30;  // ≤ this many days away → 'near' (upcoming highlight)
+// Dates for people who already have a degree. Everything else is for Class 12.
+// UCEED and CEED share one entry, so that entry appears for both.
+const ANN_DEGREE = /\b(CMAT|CAT|XAT|MAT|GATE|JAM|CEED|UGC NET|CSIR|CUET PG|NEET PG|INI-CET|JEST|GPAT)\b/;
+const ANN_CLASS12 = /\bUCEED\b/;
+const ANN_SOON_DAYS = 14;   // a deadline this close is highlighted
 
-let annFilter = 'all';
-let annStateOnly = false;  // true = show only Tamil Nadu (State-level) announcements
+function annIsFor(a, group) {
+  const degree = ANN_DEGREE.test(a.title);
+  if (group === 'degree') return degree;
+  if (group === 'class12') return !degree || ANN_CLASS12.test(a.title);
+  return true;
+}
 
-// ── DATE HELPERS ─────────────────────────────────────────────────────────────
-// Parse 'YYYY-MM-DD' as LOCAL midnight — avoids UTC off-by-one in IST (+5:30)
+// Parse 'YYYY-MM-DD' as local midnight, to avoid a one-day slip in India
 function annParseDate(str) {
   const [y, m, d] = str.split('-').map(Number);
   return new Date(y, m - 1, d);
 }
+const annEnd = a => annParseDate(a.endDate || a.date);
+const annToday = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+const annHasDeadline = a => ['application', 'admission', 'counselling'].includes(a.category);
 
-// ── DATE STATUS ──────────────────────────────────────────────────────────────
-function annStatus(entry) {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const start = annParseDate(entry.date);
-  const end   = entry.endDate ? annParseDate(entry.endDate) : annParseDate(entry.date);
-
-  if (today > end) {
-    const isDeadline = entry.category === 'application' || entry.category === 'admission';
-    return { status: 'past', label: isDeadline ? 'Closed' : 'Completed' };
-  }
-  if (today >= start) {
-    return { status: 'ongoing', label: 'Ongoing' };
-  }
-  const diff = Math.ceil((start - today) / 86400000);
-  if (diff <= ANN_SOON_DAYS) return { status: 'soon', label: `In ${diff}d` };
-  if (diff <= ANN_NEAR_DAYS) return { status: 'near', label: `In ${diff}d` };
-  return { status: 'future', label: annFormatDate(start, entry.endDate) };
+const ANN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function annFmt(d, parts = 3) {
+  return [d.getDate(), ANN_MONTHS[d.getMonth()], d.getFullYear()].slice(0, parts).join(' ');
 }
-
-function annFormatDate(start, endDateStr) {
-  const opts = { day: 'numeric', month: 'short' };
-  const s = start.toLocaleDateString('en-IN', opts);
-  if (!endDateStr) return s;
-  const end = annParseDate(endDateStr);
-  // Same month — show "22–31 Jan"
-  if (start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear()) {
-    return `${start.getDate()}–${end.getDate()} ${start.toLocaleDateString('en-IN', { month: 'short' })}`;
-  }
-  return `${s} – ${end.toLocaleDateString('en-IN', opts)}`;
+function annRange(a) {
+  const s = annParseDate(a.date), e = annEnd(a);
+  if (+s === +e) return annFmt(s);
+  const parts = s.getFullYear() !== e.getFullYear() ? 3 : s.getMonth() !== e.getMonth() ? 2 : 1;
+  return `${annFmt(s, parts)} to ${annFmt(e)}`;
 }
+function annWhen(a) {
+  const now = annToday(), open = annParseDate(a.date) <= now;
+  if (annEnd(a) < now) return `${annHasDeadline(a) ? 'Closed' : 'Ended'} ${annFmt(annEnd(a))}`;
+  if (annHasDeadline(a) && open && a.endDate) return `${a.category === 'counselling' ? 'Registration closes' : 'Closes'} ${annFmt(annEnd(a))}`;
+  return annRange(a) + (a.tentative ? ' (not confirmed)' : '');
+}
+// The date a student must act by: the deadline once open, otherwise the start.
+const annNext = a => annParseDate(a.date) <= annToday() ? annEnd(a) : annParseDate(a.date);
+const annIsUrgent = a => annHasDeadline(a) && annParseDate(a.date) <= annToday() &&
+  annEnd(a) >= annToday() && (annEnd(a) - annToday()) / 86400000 <= ANN_SOON_DAYS;
 
-// ── RENDER ───────────────────────────────────────────────────────────────────
-function renderAnnouncements(filter) {
-  if (filter !== undefined) annFilter = filter;
+const annTag = a => `<span class="kv-when${annIsUrgent(a) ? ' kv-when-soon' : ''}">${annWhen(a)}</span>`;
 
-  const all = typeof ANNOUNCEMENTS !== 'undefined' ? ANNOUNCEMENTS : [];
+// ── Full list ────────────────────────────────────────────────────────────
+function renderAnnouncements() {
+  const out = document.getElementById('ann-out');
+  if (!out || typeof ANNOUNCEMENTS === 'undefined') return;
+  const group = document.getElementById('ann-group').value;
+  const kind = document.getElementById('ann-kind').value;
+  const tn = document.getElementById('ann-tn').checked;
+  const list = ANNOUNCEMENTS.filter(a => annIsFor(a, group) && (!kind || a.category === kind) &&
+    (!tn || (a.level === 'State' && a.state === 'Tamil Nadu')));
+  const now = annToday();
+  const open = list.filter(a => annEnd(a) >= now).sort((a, b) => annNext(a) - annNext(b));
+  const closed = list.filter(a => annEnd(a) < now).sort((a, b) => annEnd(b) - annEnd(a));
 
-  // Set "Updated: D MMM YYYY" label from the data file's last-edited date
-  // (not from event dates, which are often in the future)
-  const updEl = document.getElementById('ann-updated');
-  if (updEl && typeof ANNOUNCEMENTS_UPDATED !== 'undefined') {
-    const d = annParseDate(ANNOUNCEMENTS_UPDATED);
-    updEl.textContent = `Updated: ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-  }
+  const section = (title, rows, empty) => rows.length || empty ? `<section class="kv-sec"><h2>${title}</h2>${
+    rows.length ? `<ul class="kv-rows kv-date-rows">${rows.map(annRow).join('')}</ul>` : `<p>${empty}</p>`}</section>` : '';
+  out.innerHTML = section('Open and coming up', open, 'No open or coming dates match this choice.') +
+    section('Already closed', closed);
 
-  // Apply category filter, then the Tamil Nadu-only toggle
-  let filtered = annFilter === 'all' ? all : all.filter(a => a.category === annFilter);
-  if (annStateOnly) filtered = filtered.filter(a => a.level === 'State' && a.state === 'Tamil Nadu');
-
-  // Split into upcoming/ongoing and past
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const upcoming = [], past = [];
-  filtered.forEach(a => {
-    const end = a.endDate ? annParseDate(a.endDate) : annParseDate(a.date);
-    if (today > end) past.push(a);
-    else upcoming.push(a);
-  });
-
-  // Sort upcoming by date ascending
-  upcoming.sort((a, b) => annParseDate(a.date) - annParseDate(b.date));
-  // Sort closed by end date descending (most recently closed first)
-  past.sort((a, b) => annParseDate(b.endDate || b.date) - annParseDate(a.endDate || a.date));
-
-  const listEl      = document.getElementById('ann-list');
-  const pastEl      = document.getElementById('ann-past');
-  const openHdrEl   = document.getElementById('ann-open-hdr');
-  const closedHdrEl = document.getElementById('ann-closed-hdr');
-  if (!listEl) return;
-
-  // Section 1 — Open & upcoming (always shown)
-  if (openHdrEl) {
-    openHdrEl.innerHTML = `<span class="ann-sec-title">🟢 Open &amp; upcoming</span>` +
-      `<span class="ann-sec-count">${upcoming.length}</span>` +
-      `<span class="ann-sec-sub">Apply or prepare — these are still ahead of you</span>`;
-  }
-  listEl.innerHTML = upcoming.length
-    ? upcoming.map(a => annRow(a, false)).join('')
-    : `<div class="ann-empty">No open or upcoming dates in this category.</div>`;
-
-  // Section 2 — Already closed (visible; hidden only when there is nothing closed)
-  if (closedHdrEl) {
-    closedHdrEl.style.display = past.length ? '' : 'none';
-    closedHdrEl.innerHTML = `<span class="ann-sec-title">🔴 Already closed</span>` +
-      `<span class="ann-sec-count">${past.length}</span>` +
-      `<span class="ann-sec-sub">Deadlines and exams that have passed — don't plan around these</span>`;
-  }
-  if (pastEl) {
-    pastEl.innerHTML = past.map(a => annRow(a, true)).join('');
-    pastEl.style.display = past.length ? '' : 'none';
+  if (typeof ANNOUNCEMENTS_UPDATED !== 'undefined') {
+    document.getElementById('ann-updated').textContent = `Last checked ${annFmt(annParseDate(ANNOUNCEMENTS_UPDATED))}.`;
   }
 }
-
-function annRow(a, isPast) {
-  const { status, label } = annStatus(a);
-  const badgeCls = `ann-badge-${status}`;
-  const catLabel = { exam: 'Exam', result: 'Result', counselling: 'Counselling', application: 'Application', admission: 'Admission', news: 'News' }[a.category] || a.category;
-  const priorityCls = a.priority === 'high' && !isPast ? ' ann-priority-high' : '';
-  const pastCls = isPast ? ' ann-past-row' : '';
-
-  // Tentative: prefix date badge with "~" and show a label tag (only for non-past entries)
-  const isTentative = a.tentative && status !== 'past';
-  const dateLabel = isTentative ? `~${label}` : label;
-  const tentativeTag = isTentative
-    ? `<span class="ann-tentative-tag">Tentative</span>`
-    : '';
-
-  const levelTag = a.level === 'State'
-    ? `<span class="ann-level-badge ann-level-state">📍 ${a.state || 'State'}</span>`
-    : a.level === 'National' ? `<span class="ann-level-badge ann-level-national">🇮🇳 National</span>` : '';
-
-  return `<div class="ann-row${priorityCls}${pastCls}">
-    <span class="ann-cat ann-cat-${a.category}">${catLabel}</span>
-    <div class="ann-body">
-      <div class="ann-title">${a.icon ? a.icon + ' ' : ''}${a.title}${tentativeTag}${levelTag}</div>
-      <div class="ann-desc">${a.desc}${a.link ? ` <a href="https://${a.link}" target="_blank" rel="noopener" class="ann-link">↗ ${a.link}</a>` : ''}</div>
-    </div>
-    <div class="ann-date">
-      <span class="ann-date-badge ${badgeCls}">${dateLabel}</span>
-    </div>
-  </div>`;
+function annRow(a) {
+  return `<li><div><span><strong>${a.title}</strong><small>${a.desc}${a.level === 'State' && a.state ? ` ${a.state} only.` : ''}${
+    a.link ? ` <a href="https://${a.link}" target="_blank" rel="noopener">${a.link}</a>` : ''}</small></span>${annTag(a)}</div></li>`;
 }
 
-// ── FILTER ───────────────────────────────────────────────────────────────────
-function setAnnFilter(cat) {
-  annFilter = cat;
-  document.querySelectorAll('.ann-filter-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.cat === cat)
-  );
-  renderAnnouncements();
+// ── Homepage list ────────────────────────────────────────────────────────
+// "CLAT 2027 — Counselling Registration (NLUs)" → "CLAT", with its kind of date
+function annShort(a) {
+  const [name, rest = ''] = a.title.split(' — ');
+  const session = (/Session \d/.exec(rest) || [''])[0];
+  return name.replace(/\s20\d\d$/, '').replace(/^UCEED & CEED$/, 'UCEED') + (session ? ', ' + session : '');
 }
+const ANN_KIND = { counselling: ' counselling', application: ' applications', admission: ' admissions', result: ' result' };
 
-// Quick toggle: show only Tamil Nadu (State-level) announcements — layers on
-// top of whatever category filter is currently active.
-function toggleAnnStateOnly(btn) {
-  annStateOnly = !annStateOnly;
-  if (btn) btn.classList.toggle('active', annStateOnly);
-  renderAnnouncements();
+function renderNextDates(limit = 4) {
+  const box = document.getElementById('next-dates');
+  if (!box || typeof ANNOUNCEMENTS === 'undefined') return;
+  const rows = [];
+  ANNOUNCEMENTS.filter(a => annIsFor(a, 'class12') && annEnd(a) >= annToday())
+    .sort((a, b) => annNext(a) - annNext(b))
+    .forEach(a => {
+      // Two exams with the same kind of date on the same days share a line.
+      const same = rows.find(r => r.a.category === a.category && r.a.date === a.date && r.a.endDate === a.endDate);
+      if (same) same.names.push(annShort(a)); else rows.push({ a, names: [annShort(a)] });
+    });
+  box.innerHTML = rows.slice(0, limit).map(r =>
+    `<div><strong>${r.names.join(' and ')}${ANN_KIND[r.a.category] || ''}</strong>${annTag(r.a)}</div>`).join('') ||
+    '<div>No dates for Class 12 at the moment.</div>';
 }
+renderNextDates();

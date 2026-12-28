@@ -1,5 +1,5 @@
 // Vazhi — Glossary Modal
-// Opens a searchable list of 40+ key terms with Tamil translations
+// Opens a searchable list of 40+ key terms (Tamil meanings show when VAZHI_TAMIL is on, see js/shell.js)
 
 function openGlossary(prefill=''){
   const modal=document.getElementById('glossary-modal');
@@ -36,7 +36,7 @@ function renderGlossary(search=''){
     <div class="glossary-row">
       <div class="glossary-term">${g.term}</div>
       <div class="glossary-full">${g.full}</div>
-      ${g.tamil?`<div class="glossary-tamil">${g.tamil}</div>`:''}
+      ${window.VAZHI_TAMIL&&g.tamil?`<div class="glossary-tamil">${g.tamil}</div>`:''}
       <div class="glossary-desc">${g.desc}</div>
     </div>`).join('');
 }

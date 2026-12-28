@@ -184,7 +184,8 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderReport(d, root) {
-  const L = d.lang || 'en';
+  // English only for now: a report saved in Tamil earlier opens in English.
+  const L = window.VAZHI_TAMIL ? (d.lang || 'en') : 'en';
   const isTa = L === 'ta';
   const top1 = d.top2[0];
   const top2 = d.top2[1];
@@ -251,7 +252,7 @@ function renderHeader(d, name, isAnon, p1, p2, top1, top2, L) {
   <div class="report-header">
     <div class="report-header-top">
       <div class="report-brand">
-        வழி Vazhi <span>${isTa ? '· உங்கள் தொழில் அறிக்கை' : '· Career Report'}</span>
+        Kalvi Vazhi <span>${isTa ? '· உங்கள் தொழில் அறிக்கை' : '· Career Report'}</span>
       </div>
       <div class="report-meta">
         ${gradeLabel}<br>
@@ -518,7 +519,7 @@ function renderCareers(careers, grade, top1, top2, L, isTa) {
           <div class="report-career-roles">${roles}</div>
           ${examLine}
           <a class="report-career-link no-print"
-             href="explore.html#career-${c.id}" target="_blank">
+             href="explore.html#career/${c.id}" target="_blank">
             ${isTa ? 'Vazhi-ல் ஆராயுங்கள் →' : 'Explore on Vazhi →'}
           </a>
         </div>
@@ -591,7 +592,7 @@ function renderNextSteps(grade, top1, top2, L, isTa) {
 function renderFooter(d, L, isTa) {
   return `
   <div class="report-footer">
-    <strong>${isTa ? 'வழி Vazhi' : 'Vazhi வழி'}</strong> · vazhi.in ·
+    <strong>Kalvi Vazhi</strong> · kalvivazhi.in ·
     ${isTa ? 'இலவச கல்வி வழிகாட்டி, இந்திய மாணவர்களுக்காக' : 'Free education guidance for Indian students'}
     <br>
     ${isTa ? 'அறிக்கை உருவாக்கப்பட்டது' : 'Report generated'}:
