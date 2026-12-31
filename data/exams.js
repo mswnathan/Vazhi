@@ -410,7 +410,7 @@ const EXAM_GROUPS=[
   ]},
 ]},
 {id:'Science',label:'Pure Science & Research',ico:'⚗',color:'#581F9E',bg:'#F2EBFF',exams:[
-  {name:'IISER IAT',full:'IISER Aptitude Test',body:'IISERs (joint)',level:'National',freq:'Once a year (June)',timeline:[{cycle:'',apply:'Mar–Apr',test:'May–Jun',result:'Jun'}],counselling:'Jun–Aug',counsellingNote:'2 rounds of centralised seat allotment across the 7 IISERs.',subjects:['PCM','PCM+CS','PCMB'],for:'5-year BS-MS at all 7 IISERs.',website:'iiseradmission.in',note:'JEE Advanced score also accepted instead of IAT. KVPY route discontinued after 2021–22.',seats:'~2,800 total (all IISERs)',institutes:[
+  {name:'IISER IAT',full:'IISER Aptitude Test',body:'IISERs (joint)',level:'National',freq:'Once a year (June)',timeline:[{cycle:'',apply:'Mar–Apr',test:'May–Jun',result:'Jun'}],counselling:'Jun–Aug',counsellingNote:'2 rounds of centralised seat allotment across the 7 IISERs.',subjects:['PCM','PCM+CS','PCB','PCMB'],for:'5-year BS-MS at all 7 IISERs.',website:'iiseradmission.in',note:'JEE Advanced score also accepted instead of IAT. KVPY route discontinued after 2021–22.',seats:'~2,800 total (all IISERs)',institutes:[
     {name:'IISER Pune',city:'Pune, MH',tier:'🏆 Top IISER'},
     {name:'IISER Kolkata',city:'Kolkata, WB',tier:'🏆 Top IISER'},
     {name:'IISER Mohali',city:'Mohali, PB',tier:'🏆 Top IISER'},
@@ -419,7 +419,7 @@ const EXAM_GROUPS=[
     {name:'IISER Tirupati',city:'AP',tier:'⭐ Excellent'},
     {name:'IISER Berhampur',city:'OD',tier:'✓ Good'},
   ]},
-  {name:'NEST',full:'National Entrance Screening Test',body:'NISER & UM-DAE CEBS',level:'National',freq:'Once a year (June)',timeline:[{cycle:'',apply:'Jan–May',test:'Jun',result:'Jul'}],counselling:'Jul',subjects:['PCM','PCM+CS','PCMB'],for:'Integrated M.Sc at NISER Bhubaneswar & UM-DAE CEBS Mumbai.',website:'nestexam.in',note:'NISER is under Dept of Atomic Energy — strong BARC/ISRO pipeline.',seats:'~300 total',institutes:[
+  {name:'NEST',full:'National Entrance Screening Test',body:'NISER & UM-DAE CEBS',level:'National',freq:'Once a year (June)',timeline:[{cycle:'',apply:'Jan–May',test:'Jun',result:'Jul'}],counselling:'Jul',subjects:['PCM','PCM+CS','PCB','PCMB'],for:'Integrated M.Sc at NISER Bhubaneswar & UM-DAE CEBS Mumbai.',website:'nestexam.in',note:'NISER is under Dept of Atomic Energy — strong BARC/ISRO pipeline.',seats:'~300 total',institutes:[
     {name:'NISER Bhubaneswar',city:'Bhubaneswar, OD',tier:'🏆 DAE Premier'},
     {name:'UM-DAE CEBS Mumbai',city:'Mumbai, MH',tier:'🏆 DAE Premier'},
   ]},
