@@ -3,6 +3,7 @@
 // address slugs. Describe what a course is like; never promise pay or placement.
 // These lines came from the course groups on the earlier homepage.
 const COURSE_NOTES = {
+  "bvsc-ah-veterinary-science": "Tamil Nadu: NEET is not needed for TANUVAS state seats. They are filled on Class 12 marks, and the form usually opens in May. Only the 15% all-India quota uses NEET UG.",
   "mbbs": "The classic medical path — govt colleges cost a fraction of private ones.",
   "b-tech-b-e-iits": "Core branches (mech, civil, EEE, ECE, CS) — the institute matters as much as the branch.",
   "b-tech-b-e-nits-iiits-gftis": "Core branches (mech, civil, EEE, ECE, CS) — the institute matters as much as the branch.",

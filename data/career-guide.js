@@ -1031,13 +1031,13 @@ const CAREER_MAP = [
     title: 'Veterinary Doctor / Animal Scientist',
     ico: '🐄',
     bc: 'green',
-    summary: 'Veterinary Science is a 5-year B.V.Sc & AH degree at govt Agricultural Universities — TANUVAS in Tamil Nadu, KVAFSU in Karnataka. Government Veterinary Officers are Group B/C officers recruited via State PSCs — one of the most stable rural careers. Wildlife vets with ZSI / Forest Departments work on endangered species conservation.',
+    summary: 'Veterinary Science is a 5.5-year B.V.Sc & AH degree at govt Agricultural Universities — TANUVAS in Tamil Nadu, KVAFSU in Karnataka. Government Veterinary Officers are Group B/C officers recruited via State PSCs — one of the most stable rural careers. Wildlife vets with ZSI / Forest Departments work on endangered species conservation.',
     class12: {
       subjects: ['PCB', 'PCMB'],
-      tip: 'Biology is mandatory — PCB or PCMB required. TANUVAS admits via TNEAMET; central colleges via ICAR AIEEA. Low student awareness means competition is lighter than for MBBS despite equivalent job security.',
+      tip: 'Biology is mandatory — PCB or PCMB required. TANUVAS in Tamil Nadu fills its state seats on Class 12 marks, without NEET. The 15% all-India quota uses NEET UG. Low student awareness means competition is lighter than for MBBS despite equivalent job security.',
     },
     streamId: 'Agriculture',
-    examNames: ['ICAR AIEEA UG', 'TNAU Entrance (TNEAMET)'],
+    examNames: ['NEET UG'],
     augIds: [],
     dayInLife: [
       '8 am — Morning rounds at the animal hospital: check overnight patients',

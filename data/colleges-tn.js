@@ -1928,10 +1928,10 @@ const COLLEGES=[
 {name:'TANUVAS — Tamil Nadu Veterinary & Animal Sciences University',short:'TANUVAS Chennai',type:'State',district:'Chennai',state:'Tamil Nadu',
   naac:'A',nirf:'Top Vet Univ',affil:'State Veterinary University under Govt of TN',website:'tanuvas.ac.in',
   streams:['Medical','Agriculture'],
-  specialNote:'Only veterinary university in TN. Constituent colleges in Chennai, Vellore, Ooty, Namakkal, Tirunelveli.',
+  specialNote:'Only veterinary university in TN. Colleges in Chennai, Namakkal, Tirunelveli, Orathanadu, Salem, Theni and Udumalpet. NEET is not needed for state seats: admission is on Class 12 marks through TANUVAS counselling. Only the 15% all-India quota uses NEET UG.',
   programGroups:[
     {stream:'Veterinary & Animal Sciences',programs:[
-      {name:'BVSc & AH — Bachelor of Veterinary Science & Animal Husbandry (5 years)',exam:'NEET UG',examCss:'ce-neet'},
+      {name:'BVSc & AH — Bachelor of Veterinary Science & Animal Husbandry (5.5 years)',exam:'Merit (Class 12 marks) — TANUVAS Counselling / NEET UG (15% all-India quota)',examCss:'ce-merit'},
     ]},
   ]},
 
@@ -2385,7 +2385,7 @@ const COLLEGES=[
   specialNote:'India\'s oldest veterinary college (est. 1903)',
   programGroups:[
     {stream:'Veterinary & Animal Sciences',programs:[
-      {name:'B.V.Sc & A.H. (5.5 years)',exam:'NEET UG',examCss:'ce-neet'},
+      {name:'B.V.Sc & A.H. (5.5 years)',exam:'Merit (Class 12 marks) — TANUVAS Counselling / NEET UG (15% all-India quota)',examCss:'ce-merit'},
     ]},
   ]},
 
@@ -2395,7 +2395,7 @@ const COLLEGES=[
   specialNote:'Namakkal is India\'s poultry capital — strong industry linkage',
   programGroups:[
     {stream:'Veterinary & Animal Sciences',programs:[
-      {name:'B.V.Sc & A.H. (5.5 years)',exam:'NEET UG',examCss:'ce-neet'},
+      {name:'B.V.Sc & A.H. (5.5 years)',exam:'Merit (Class 12 marks) — TANUVAS Counselling / NEET UG (15% all-India quota)',examCss:'ce-merit'},
     ]},
   ]},
 
@@ -2404,7 +2404,7 @@ const COLLEGES=[
   streams:['Agriculture'],
   programGroups:[
     {stream:'Veterinary & Animal Sciences',programs:[
-      {name:'B.V.Sc & A.H. (5.5 years)',exam:'NEET UG',examCss:'ce-neet'},
+      {name:'B.V.Sc & A.H. (5.5 years)',exam:'Merit (Class 12 marks) — TANUVAS Counselling / NEET UG (15% all-India quota)',examCss:'ce-merit'},
     ]},
   ]},
 
