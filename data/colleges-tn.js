@@ -188,71 +188,71 @@ const COLLEGES=[
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'School of Excellence in Law (SOEL)',short:'SOEL Chennai',type:'State',district:'Chennai',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   specialNote:'Premium law campus of Tamil Nadu Dr. Ambedkar Law University. Offers Honors degrees with specializations — BBA LLB and BCA LLB. Ideal for students wanting law + management or law + technology combinations.',
   programGroups:[
     {stream:'Law (Integrated — 5 years)',programs:[
-      {name:'BBA LLB (Hons) — Law + Management',exam:'TNLCET / TNADALU Entrance',examCss:'ce-own'},
-      {name:'BCA LLB (Hons) — Law + Computer Applications',exam:'TNLCET / TNADALU Entrance',examCss:'ce-own'},
-      {name:'BA LLB (Hons)',exam:'TNLCET / TNADALU Entrance',examCss:'ce-own'},
+      {name:'BBA LLB (Hons) — Law + Management',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'BCA LLB (Hons) — Law + Computer Applications',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'BA LLB (Hons)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'Tamil Nadu Dr. Ambedkar Law University (TNDALU)',short:'TNDALU',type:'State',district:'Chennai',state:'Tamil Nadu',
-  naac:'A',nirf:'Top State Law University',affil:'State Law University (est. 1997) — parent body of all TN Govt Law Colleges',website:'tnadalu.ac.in',
+  naac:'A',nirf:'Top State Law University',affil:'State Law University (est. 1997) — parent body of all TN Govt Law Colleges',website:'tndalu.ac.in',
   streams:['Law'],
-  specialNote:'Parent state law university in Chennai. Affiliates all seven Government Law Colleges across TN and the School of Excellence in Law. Admission to UG programmes through TNLCET conducted by TNDALU.',
+  specialNote:'Parent state law university in Chennai. Runs the School of Excellence in Law and affiliates the Government Law Colleges across TN. No entrance exam: 5-year law seats are filled on Class 12 marks through TNDALU counselling (2026-27 notification).',
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'Dr. Ambedkar Government Law College, Pudupakkam',short:'DAGLC Pudupakkam',type:'State',district:'Chengalpattu',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'Government Law College, Coimbatore',short:'GLC Coimbatore',type:'State',district:'Coimbatore',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'Government Law College, Madurai',short:'GLC Madurai',type:'State',district:'Madurai',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'Government Law College, Tiruchirappalli',short:'GLC Trichy',type:'State',district:'Trichy',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
@@ -266,22 +266,22 @@ const COLLEGES=[
   ]},
 
 {name:'Government Law College, Tirunelveli',short:'GLC Tirunelveli',type:'State',district:'Tirunelveli',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
 {name:'Government Law College, Vellore',short:'GLC Vellore',type:'State',district:'Vellore',state:'Tamil Nadu',
-  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tnadalu.ac.in',
+  naac:'Accredited',nirf:'Law TN',affil:'The Tamil Nadu Dr. Ambedkar Law University',website:'tndalu.ac.in',
   streams:['Law'],
   programGroups:[
     {stream:'Law',programs:[
-      {name:'B.L (3-year LLB)',exam:'TNLCET / Merit',examCss:'ce-own'},
-      {name:'B.A B.L (5-year Integrated)',exam:'TNLCET / Merit',examCss:'ce-own'},
+      {name:'B.L (3-year LLB)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
+      {name:'B.A B.L (5-year Integrated)',exam:'TN Law Admissions (TNDALU counselling)',examCss:'ce-merit'},
     ]},
   ]},
 
@@ -1854,29 +1854,23 @@ const COLLEGES=[
 
 {name:'Madurai Kamaraj University',short:'MKU Madurai',type:'State',district:'Madurai',state:'Tamil Nadu',
   naac:'A+',nirf:'Top State Univ TN',affil:'State University — Affiliating (South TN)',website:'mkuniversity.ac.in',
-  streams:['Arts & Science','Management','Law'],
+  streams:['Arts & Science','Management'],
   programGroups:[
     {stream:'Arts & Science (University Departments)',programs:[
       {name:'B.Sc (Physics, Chemistry, Maths, CS, IT, Statistics, Zoology, Botany, Biochemistry, Microbiology)',exam:'Merit (Class 12 marks)',examCss:'ce-merit'},
       {name:'B.A (Tamil, English, Economics, History, Sociology, Political Science)',exam:'Merit (Class 12 marks)',examCss:'ce-merit'},
       {name:'B.Com / B.B.A / B.C.A',exam:'Merit (Class 12 marks)',examCss:'ce-merit'},
     ]},
-    {stream:'Law',programs:[
-      {name:'B.A LLB / B.L (3-year)',exam:'TNLCET / Merit',examCss:'ce-own'},
-    ]},
   ]},
 
 {name:'University of Madras',short:'Univ of Madras',type:'State',district:'Chennai',state:'Tamil Nadu',
   naac:'A+',nirf:'Top State Univ TN',affil:'State University — Oldest univ in TN (estd 1857)',website:'unom.ac.in',
-  streams:['Arts & Science','Management','Law'],
+  streams:['Arts & Science','Management'],
   programGroups:[
     {stream:'Arts & Science (University Departments)',programs:[
       {name:'B.Sc (Physics, Chemistry, Maths, CS, IT, Statistics, Zoology, Botany)',exam:'Merit (Class 12 marks)',examCss:'ce-merit'},
       {name:'B.A (Tamil, English, Economics, History, Philosophy, Sociology)',exam:'Merit (Class 12 marks)',examCss:'ce-merit'},
       {name:'B.Com / B.B.A / B.C.A',exam:'Merit (Class 12 marks)',examCss:'ce-merit'},
-    ]},
-    {stream:'Law',programs:[
-      {name:'B.L / B.A LLB',exam:'TNLCET / Merit',examCss:'ce-own'},
     ]},
   ]},
 
