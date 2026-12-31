@@ -47,8 +47,8 @@ const EXAM_ELIGIBILITY = {
   'FDDI AIST': { rows: [['Class 12', 'Any stream'], ['Age', 'Up to 25 on 1 July 2026']], year: '2026', source: 'fddiindia.com' },
 
   // ── Science ──
-  'IISER IAT': { rows: [['Subjects', 'Any three of Physics, Chemistry, Maths and Biology'], ['Marks', '60% in Class 12. SC, ST and PwD: 55%'], ['Class 12', 'Passed in 2024, 2025 or 2026']], year: '2026', source: 'iiseradmission.in' },
-  'NEST': { rows: [['Subjects', 'Any three of Physics, Chemistry, Maths and Biology'], ['Marks', '60% in Class 12. SC, ST and PwD: 55%'], ['Class 12', 'Passed in 2024 or 2025, or sitting it in 2026'], ['Age', 'No upper limit']], year: '2026', source: 'nestexam.in' },
+  'IISER IAT': { rows: [['Subjects', 'Any three of Physics, Chemistry, Maths and Biology'], ['Marks', '60% in Class 12. SC, ST and PwD: 55%'], ['Class 12', 'Passed in 2025 or 2026, or sitting it in 2027'], ['Maths needed for', 'The 5-year BS-MS in Computational and Data Science, and the 4-year B.Tech and BS courses']], year: '2027', source: 'iiseradmission.in' },
+  'NEST': { rows: [['Subjects', 'Any three of Physics, Chemistry, Maths and Biology'], ['Marks', '60% in Class 12. SC, ST and PwD: 55%'], ['Class 12', 'Passed in 2025 or 2026, or sitting it in 2027'], ['Age', 'No upper limit']], year: '2027', source: 'nestexam.in' },
   'ISI Admission Test': { rows: [['Class 12', 'With Maths and English']], year: '2026-27', source: 'isical.ac.in' },
   'CMI Entrance': { rows: [['Class 12', 'Passed, or an equivalent examination. Some Olympiad students are admitted without the test']], year: '2026', source: 'cmi.ac.in' },
 
